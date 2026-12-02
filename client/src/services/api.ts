@@ -45,6 +45,7 @@ import type {
   SingleDoubleDrawnProcess,
   CreateSingleDoubleDrawnProcessDto,
   SemiExportRecord,
+  SemiExportWeightBreakdown,
   UpsertSemiExportRecordDto,
   UpsertSemiExportPurchaseRecordsDto,
   LedgerDto,
@@ -690,6 +691,23 @@ export const semiExportAPI = {
   },
   delete: async (id: number): Promise<void> => {
     await api.delete(`/semiexport/${id}`);
+  },
+  getWeightBreakdown: async (params: {
+    marker?: string;
+    purchaseRecordIds?: number[];
+  }): Promise<SemiExportWeightBreakdown> => {
+    const response = await api.get<SemiExportWeightBreakdown>(
+      "/semiexport/weight-breakdown",
+      {
+        params: {
+          marker: params.marker,
+          purchaseRecordIds: params.purchaseRecordIds?.length
+            ? params.purchaseRecordIds.join(",")
+            : undefined,
+        },
+      },
+    );
+    return response.data;
   },
 };
 

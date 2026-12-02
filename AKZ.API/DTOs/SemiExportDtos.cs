@@ -36,3 +36,18 @@ public class UpsertSemiExportPurchaseRecordsDto
     public string Remark { get; set; } = string.Empty;
     public int? ExchangeRateId { get; set; }
 }
+
+public class SemiExportWeightBreakdownItemDto
+{
+    public string CategoryType { get; set; } = string.Empty;
+    public string Stage { get; set; } = string.Empty;
+    public DateTime Date { get; set; }
+    public string HowUsed { get; set; } = string.Empty;
+    public decimal WeightViss { get; set; }
+    public decimal WeightKg { get; set; }
+}
+
+public class SemiExportWeightBreakdownDto
+{
+    public List<SemiExportWeightBreakdownItemDto> Items { get; set; } = new();
+}

@@ -817,6 +817,21 @@ export interface UpsertSemiExportRecordDto {
   exchangeRateId?: number | null;
 }
 
+export type WeightBreakdownCategory = "Lost" | "Spoilage" | "Return";
+
+export interface SemiExportWeightBreakdownItem {
+  categoryType: WeightBreakdownCategory;
+  stage: string;
+  date: string;
+  howUsed: string;
+  weightViss: number;
+  weightKg: number;
+}
+
+export interface SemiExportWeightBreakdown {
+  items: SemiExportWeightBreakdownItem[];
+}
+
 export interface UpsertSemiExportPurchaseRecordsDto {
   semiExportPurchaseRecordIds: number[];
   workerFees: number;

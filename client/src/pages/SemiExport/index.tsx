@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useLongPoll } from "../../hooks/useLongPoll";
 import {
@@ -14,6 +15,8 @@ import {
 import type {
   SingleDoubleDrawnRecord,
   SemiExportRecord,
+  SemiExportWeightBreakdownItem,
+  WeightBreakdownCategory,
   Product,
   Sale,
   LedgerDto,
@@ -89,6 +92,15 @@ interface SemiExportPurchase {
   totalReceiveWeight: number;
 }
 
+const WEIGHT_BREAKDOWN_STAGES = [
+  "Wash/Grading",
+  "Mess Labour",
+  "Purification",
+  "Girdle-bush",
+  "Single & Double Drawn",
+  "Semi Export Purchase",
+] as const;
+
 const SemiExport: React.FC = () => {
   const { hasPermission } = useAuth();
   const [activeRates, setActiveRates] = useState<ExchangeRate[]>([]);
@@ -141,6 +153,21 @@ const SemiExport: React.FC = () => {
   const [prevSelectedMarker, setPrevSelectedMarker] = useState<string | null>(
     null,
   );
+  const [weightBreakdownModal, setWeightBreakdownModal] = useState<{
+    isOpen: boolean;
+    category: WeightBreakdownCategory;
+    subjectLabel: string;
+    items: SemiExportWeightBreakdownItem[];
+    loading: boolean;
+    error: string;
+  }>({
+    isOpen: false,
+    category: "Lost",
+    subjectLabel: "",
+    items: [],
+    loading: false,
+    error: "",
+  });
 
   const [expandedRecords, setExpandedRecords] = useState<
     Record<number, boolean>
@@ -1544,6 +1571,59 @@ const SemiExport: React.FC = () => {
     setPrevSelectedMarker(null);
   };
 
+  const closeWeightBreakdownModal = useCallback(() => {
+    setWeightBreakdownModal((prev) => ({ ...prev, isOpen: false }));
+  }, []);
+
+  useEffect(() => {
+    if (!weightBreakdownModal.isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        closeWeightBreakdownModal();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [weightBreakdownModal.isOpen, closeWeightBreakdownModal]);
+
+  const openWeightBreakdownModal = async (category: WeightBreakdownCategory) => {
+    const purchaseIds =
+      selectedPurchaseGroup?.purchaseRecords?.map((r) => r.id) || [];
+    const isPurchaseMode = !selectedMarker && purchaseIds.length > 0;
+    const subjectLabel = isPurchaseMode
+      ? `Purchase (${selectedPurchaseGroup?.markerName || "---"})`
+      : `Marker: ${selectedMarker || "---"}`;
+
+    setWeightBreakdownModal({
+      isOpen: true,
+      category,
+      subjectLabel,
+      items: [],
+      loading: true,
+      error: "",
+    });
+
+    try {
+      const response = await semiExportAPI.getWeightBreakdown(
+        isPurchaseMode
+          ? { purchaseRecordIds: purchaseIds }
+          : { marker: selectedMarker || undefined },
+      );
+      setWeightBreakdownModal((prev) => ({
+        ...prev,
+        items: response.items || [],
+        loading: false,
+      }));
+    } catch (error) {
+      console.error("Failed to load weight breakdown:", error);
+      setWeightBreakdownModal((prev) => ({
+        ...prev,
+        loading: false,
+        error: "Failed to load stage breakdown details. Please try again.",
+      }));
+    }
+  };
+
   if (loading) {
     return (
       <div
@@ -1565,8 +1645,24 @@ const SemiExport: React.FC = () => {
       icon: React.ReactNode,
       color: string,
       backgroundColor: string,
+      onClick?: () => void,
     ) => (
-      <div className="stat-card">
+      <div
+        className={`stat-card ${onClick ? "stat-card-clickable" : ""}`}
+        onClick={onClick}
+        role={onClick ? "button" : undefined}
+        tabIndex={onClick ? 0 : undefined}
+        onKeyDown={
+          onClick
+            ? (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onClick();
+                }
+              }
+            : undefined
+        }
+      >
         <div className="stat-header">
           <span className="stat-title">{title}</span>
           <div className="stat-icon-wrapper" style={{ backgroundColor, color }}>
@@ -1576,6 +1672,9 @@ const SemiExport: React.FC = () => {
         <div>
           <h3 className="stat-value">{value}</h3>
           <span className="stat-footer">{footer}</span>
+          {onClick && (
+            <span className="se-card-click-hint">Click to view stage details</span>
+          )}
         </div>
       </div>
     );
@@ -1664,6 +1763,7 @@ const SemiExport: React.FC = () => {
             <AlertTriangle size={16} />,
             "#d97706",
             "#fffbeb",
+            () => openWeightBreakdownModal("Lost"),
           )}
           {stat(
             "Sum of Spoilage Weight",
@@ -1672,6 +1772,7 @@ const SemiExport: React.FC = () => {
             <AlertTriangle size={16} />,
             "#8b5cf6",
             "#faf5ff",
+            () => openWeightBreakdownModal("Spoilage"),
           )}
           {stat(
             "Sum of Return Weight",
@@ -1680,6 +1781,7 @@ const SemiExport: React.FC = () => {
             <RotateCcw size={16} />,
             "#c026d3",
             "#fdf4ff",
+            () => openWeightBreakdownModal("Return"),
           )}
           {stat(
             "Bar to 10B Sizes",
@@ -2541,7 +2643,18 @@ const SemiExport: React.FC = () => {
           )}
 
           {/* 4. Sum of Lost Weight of all colors (viss) */}
-          <div className="stat-card">
+          <div
+            className="stat-card stat-card-clickable"
+            role="button"
+            tabIndex={0}
+            onClick={() => openWeightBreakdownModal("Lost")}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openWeightBreakdownModal("Lost");
+              }
+            }}
+          >
             <div className="stat-header">
               <span className="stat-title">Sum of Lost Weight</span>
               <div
@@ -2562,11 +2675,23 @@ const SemiExport: React.FC = () => {
                 </strong>
                 ) across all colors
               </span>
+              <span className="se-card-click-hint">Click to view stage details</span>
             </div>
           </div>
 
           {/* 5. Sum of Spoilage Weight of all colors */}
-          <div className="stat-card">
+          <div
+            className="stat-card stat-card-clickable"
+            role="button"
+            tabIndex={0}
+            onClick={() => openWeightBreakdownModal("Spoilage")}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openWeightBreakdownModal("Spoilage");
+              }
+            }}
+          >
             <div className="stat-header">
               <span className="stat-title">Sum of Spoilage Weight</span>
               <div
@@ -2587,11 +2712,23 @@ const SemiExport: React.FC = () => {
                 </strong>
                 ) (incl. 2" Spoil)
               </span>
+              <span className="se-card-click-hint">Click to view stage details</span>
             </div>
           </div>
 
           {/* 6. Sum of Return Weight of all colors */}
-          <div className="stat-card">
+          <div
+            className="stat-card stat-card-clickable"
+            role="button"
+            tabIndex={0}
+            onClick={() => openWeightBreakdownModal("Return")}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openWeightBreakdownModal("Return");
+              }
+            }}
+          >
             <div className="stat-header">
               <span className="stat-title">Sum of Return Weight</span>
               <div
@@ -2612,6 +2749,7 @@ const SemiExport: React.FC = () => {
                 </strong>
                 ) (incl. 2" Return)
               </span>
+              <span className="se-card-click-hint">Click to view stage details</span>
             </div>
           </div>
 
@@ -4689,6 +4827,195 @@ const SemiExport: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* Lost / Spoilage / Return Weight Stage Breakdown Dialog */}
+      {weightBreakdownModal.isOpen &&
+        createPortal(
+          <div
+            className="se-wb-overlay"
+            onClick={closeWeightBreakdownModal}
+          >
+            <div
+              className="se-wb-dialog"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="se-wb-header">
+                <div className="se-wb-header-left">
+                  <div
+                    className={`se-wb-icon-box se-wb-icon-${weightBreakdownModal.category.toLowerCase()}`}
+                  >
+                    {weightBreakdownModal.category === "Return" ? (
+                      <RotateCcw size={22} />
+                    ) : (
+                      <AlertTriangle size={22} />
+                    )}
+                  </div>
+                  <div>
+                    <h2 className="se-wb-title">
+                      Sum of {weightBreakdownModal.category} Weight Breakdown
+                    </h2>
+                    <p className="se-wb-subtitle">
+                      {weightBreakdownModal.subjectLabel} · Stage-by-stage usage in viss &amp; kg
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="se-wb-close"
+                  onClick={closeWeightBreakdownModal}
+                  aria-label="Close dialog"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+
+              <div className="se-wb-tabs">
+                {(["Lost", "Spoilage", "Return"] as WeightBreakdownCategory[]).map(
+                  (cat) => {
+                    const catTotalViss = weightBreakdownModal.items
+                      .filter((i) => i.categoryType === cat)
+                      .reduce((sum, i) => sum + i.weightViss, 0);
+                    const isActive = weightBreakdownModal.category === cat;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        className={`se-wb-tab ${isActive ? `active se-wb-tab-${cat.toLowerCase()}` : ""}`}
+                        onClick={() =>
+                          setWeightBreakdownModal((prev) => ({
+                            ...prev,
+                            category: cat,
+                          }))
+                        }
+                      >
+                        <span>{cat} Weight</span>
+                        <span className="se-wb-tab-badge">
+                          {catTotalViss.toFixed(3)} viss
+                        </span>
+                      </button>
+                    );
+                  },
+                )}
+              </div>
+
+              <div className="se-wb-body">
+                {weightBreakdownModal.loading ? (
+                  <div className="se-wb-empty">Loading stage breakdown...</div>
+                ) : weightBreakdownModal.error ? (
+                  <div className="se-wb-error">{weightBreakdownModal.error}</div>
+                ) : (
+                  (() => {
+                    const activeItems = weightBreakdownModal.items.filter(
+                      (i) => i.categoryType === weightBreakdownModal.category,
+                    );
+                    const totalViss = activeItems.reduce(
+                      (sum, i) => sum + i.weightViss,
+                      0,
+                    );
+                    const totalKg = activeItems.reduce(
+                      (sum, i) => sum + i.weightKg,
+                      0,
+                    );
+
+                    return (
+                      <>
+                        {/* 6-Stage Summary Strip */}
+                        <div className="se-wb-stage-grid">
+                          {WEIGHT_BREAKDOWN_STAGES.map((stageName) => {
+                            const stageItems = activeItems.filter(
+                              (i) => i.stage === stageName,
+                            );
+                            const stageViss = stageItems.reduce(
+                              (sum, i) => sum + i.weightViss,
+                              0,
+                            );
+                            const stageKg = stageItems.reduce(
+                              (sum, i) => sum + i.weightKg,
+                              0,
+                            );
+                            const hasWeight = stageViss > 0;
+                            return (
+                              <div
+                                key={stageName}
+                                className={`se-wb-stage-card ${hasWeight ? "has-weight" : ""}`}
+                              >
+                                <div className="se-wb-stage-name">{stageName}</div>
+                                <div className="se-wb-stage-viss">
+                                  {stageViss.toFixed(3)} viss
+                                </div>
+                                <div className="se-wb-stage-kg">
+                                  {stageKg.toFixed(3)} kg
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+
+                        {/* Detailed Usage Table */}
+                        {activeItems.length === 0 ? (
+                          <div className="se-wb-empty">
+                            No {weightBreakdownModal.category.toLowerCase()} weight recorded across Wash/Grading, Mess Labour, Purification, Girdle-bush, Single &amp; Double Drawn, or Semi Export Purchase.
+                          </div>
+                        ) : (
+                          <div className="se-wb-table-wrap">
+                            <table className="se-wb-table">
+                              <thead>
+                                <tr>
+                                  <th>When</th>
+                                  <th>Stage</th>
+                                  <th>How It Was Used</th>
+                                  <th style={{ textAlign: "right" }}>Viss</th>
+                                  <th style={{ textAlign: "right" }}>Kg</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {activeItems.map((item, idx) => (
+                                  <tr key={`${item.stage}-${idx}`}>
+                                    <td className="se-wb-date-cell">
+                                      {formatDateTime(item.date) || "---"}
+                                    </td>
+                                    <td>
+                                      <span className="se-wb-stage-pill">
+                                        {item.stage}
+                                      </span>
+                                    </td>
+                                    <td className="se-wb-how-cell">
+                                      {item.howUsed}
+                                    </td>
+                                    <td className="se-wb-num-cell">
+                                      {item.weightViss.toFixed(3)} viss
+                                    </td>
+                                    <td className="se-wb-num-cell se-wb-kg-cell">
+                                      {item.weightKg.toFixed(3)} kg
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                              <tfoot>
+                                <tr>
+                                  <td colSpan={3} className="se-wb-total-label">
+                                    Total {weightBreakdownModal.category} Weight
+                                  </td>
+                                  <td className="se-wb-total-val">
+                                    {totalViss.toFixed(3)} viss
+                                  </td>
+                                  <td className="se-wb-total-val">
+                                    {totalKg.toFixed(3)} kg
+                                  </td>
+                                </tr>
+                              </tfoot>
+                            </table>
+                          </div>
+                        )}
+                      </>
+                    );
+                  })()
+                )}
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 };

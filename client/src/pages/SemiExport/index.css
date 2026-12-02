@@ -1026,3 +1026,355 @@
     width: 100%;
   }
 }
+
+/* ── Clickable Weight Stat Cards ── */
+.stat-card-clickable {
+  cursor: pointer;
+}
+
+.stat-card-clickable:hover {
+  transform: translateY(-3px);
+  border-color: #93c5fd;
+  box-shadow:
+    0 12px 24px -10px rgba(37, 99, 235, 0.2),
+    0 4px 8px -4px rgba(15, 23, 42, 0.08);
+}
+
+.stat-card-clickable:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.se-card-click-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #4f46e5;
+}
+
+/* ── Weight Breakdown Dialog ── */
+.se-wb-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 99999;
+}
+
+.se-wb-dialog {
+  width: 960px;
+  max-width: 96vw;
+  max-height: 88vh;
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: "Inter", sans-serif;
+}
+
+.se-wb-header {
+  padding: 20px 24px;
+  border-bottom: 1.5px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.se-wb-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.se-wb-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.se-wb-icon-lost {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+.se-wb-icon-spoilage {
+  background: #faf5ff;
+  color: #8b5cf6;
+}
+
+.se-wb-icon-return {
+  background: #fdf4ff;
+  color: #c026d3;
+}
+
+.se-wb-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.se-wb-subtitle {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.se-wb-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: none;
+  background: #f1f5f9;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.se-wb-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.se-wb-tabs {
+  display: flex;
+  gap: 10px;
+  padding: 12px 24px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  flex-wrap: wrap;
+}
+
+.se-wb-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.se-wb-tab:hover {
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+.se-wb-tab.active.se-wb-tab-lost {
+  background: #fffbeb;
+  border-color: #f59e0b;
+  color: #b45309;
+}
+
+.se-wb-tab.active.se-wb-tab-spoilage {
+  background: #faf5ff;
+  border-color: #8b5cf6;
+  color: #6d28d9;
+}
+
+.se-wb-tab.active.se-wb-tab-return {
+  background: #fdf4ff;
+  border-color: #c026d3;
+  color: #a21caf;
+}
+
+.se-wb-tab-badge {
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.06);
+  font-variant-numeric: tabular-nums;
+}
+
+.se-wb-body {
+  padding: 20px 24px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.se-wb-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 720px) {
+  .se-wb-stage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.se-wb-stage-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.se-wb-stage-card.has-weight {
+  background: #ffffff;
+  border-color: #c7d2fe;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.08);
+}
+
+.se-wb-stage-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.se-wb-stage-card.has-weight .se-wb-stage-name {
+  color: #3730a3;
+}
+
+.se-wb-stage-viss {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.se-wb-stage-kg {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.se-wb-table-wrap {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.se-wb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.se-wb-table th {
+  padding: 11px 14px;
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 700;
+  font-size: 12px;
+  border-bottom: 1.5px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.se-wb-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  vertical-align: middle;
+}
+
+.se-wb-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.se-wb-date-cell {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: #475569;
+  font-weight: 500;
+}
+
+.se-wb-stage-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.se-wb-how-cell {
+  color: #1e293b;
+  line-height: 1.45;
+}
+
+.se-wb-num-cell {
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 700;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.se-wb-kg-cell {
+  color: #475569;
+  font-weight: 600;
+}
+
+.se-wb-table tfoot td {
+  padding: 12px 14px;
+  background: #f8fafc;
+  border-top: 1.5px solid #e2e8f0;
+}
+
+.se-wb-total-label {
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.se-wb-total-val {
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 800;
+  color: #1d4ed8;
+  font-variant-numeric: tabular-nums;
+}
+
+.se-wb-empty {
+  padding: 32px 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 13.5px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+}
+
+.se-wb-error {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 600;
+}
