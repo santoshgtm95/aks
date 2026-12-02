@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useLongPoll } from "../../hooks/useLongPoll";
 import { singleDoubleDrawnAPI, workersAPI } from "../../services/api";
@@ -388,11 +389,28 @@ const SingleDoubleDrawn: React.FC = () => {
     setShowModal(true);
   };
 
-  const handleCloseModal = () => {
+  const handleCloseModal = useCallback(() => {
     setShowModal(false);
     setSelectedProcess(null);
     setFormError("");
-  };
+  }, []);
+
+  // Lock background scroll and allow Escape to close Batch Sorting Mode dialog
+  useEffect(() => {
+    if (!showModal) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        handleCloseModal();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [showModal, handleCloseModal]);
 
   // Real-time current modal form totals
   const currentModalFormTotal = useMemo(() => {
@@ -1279,46 +1297,53 @@ const SingleDoubleDrawn: React.FC = () => {
       </div>
 
       {/* ── POPUP MODAL BOX: Full Sorting Form ── */}
-      {showModal && selectedProcess && (
-        <div className="sdd-modal-overlay" onClick={handleCloseModal}>
-          <div
-            className="sdd-modal-content"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Header */}
-            <div className="sdd-modal-header">
-              <div className="sdd-modal-header-left">
-                <div className="sdd-modal-icon">
-                  <Scissors size={22} />
-                </div>
-                <div>
-                  <div className="sdd-modal-pre">
-                    <span>Batch Sorting Mode</span>
-                    <span className="sdd-modal-pill-tag">
-                      Single &amp; Double
-                    </span>
+      {showModal &&
+        selectedProcess &&
+        createPortal(
+          <div className="sdd-modal-overlay" onClick={handleCloseModal}>
+            <div
+              className="sdd-modal-content"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="sdd-modal-title-heading"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Header */}
+              <div className="sdd-modal-header">
+                <div className="sdd-modal-header-left">
+                  <div className="sdd-modal-icon">
+                    <Scissors size={20} />
                   </div>
-                  <h2 className="sdd-modal-title">
-                    <span className="sdd-modal-marker-text">
-                      {selectedProcess.productMarker}
-                    </span>
-                    <span className="sdd-modal-badge sdd-badge-wh">
-                      {selectedProcess.warehouseName}
-                    </span>
-                    <span className="sdd-modal-badge sdd-badge-cat">
-                      {selectedProcess.category}
-                    </span>
-                  </h2>
+                  <div>
+                    <div className="sdd-modal-pre">
+                      <span>Batch Sorting Mode</span>
+                      <span className="sdd-modal-pill-tag">
+                        Single &amp; Double
+                      </span>
+                    </div>
+                    <h2 id="sdd-modal-title-heading" className="sdd-modal-title">
+                      <span className="sdd-modal-marker-text">
+                        {selectedProcess.productMarker}
+                      </span>
+                      <span className="sdd-modal-badge sdd-badge-wh">
+                        {selectedProcess.warehouseName}
+                      </span>
+                      <span className="sdd-modal-badge sdd-badge-cat">
+                        {selectedProcess.category}
+                      </span>
+                    </h2>
+                  </div>
                 </div>
+                <button
+                  type="button"
+                  className="sdd-modal-close"
+                  onClick={handleCloseModal}
+                  title="Close (Esc)"
+                  aria-label="Close Batch Sorting dialog"
+                >
+                  <X size={18} />
+                </button>
               </div>
-              <button
-                className="sdd-modal-close"
-                onClick={handleCloseModal}
-                title="Close"
-              >
-                <X size={20} />
-              </button>
-            </div>
 
             {/* Modal Info Bar */}
             <div className="sdd-modal-info-bar">
@@ -1384,8 +1409,8 @@ const SingleDoubleDrawn: React.FC = () => {
                         <thead>
                           <tr>
                             <th>Size</th>
-                            <th style={{ width: "135px" }}>Weight (viss)</th>
-                            <th style={{ width: "135px" }}>Price (CNY)</th>
+                            <th className="sdd-th-input">Weight (viss)</th>
+                            <th className="sdd-th-input">Price (CNY)</th>
                             <th className="sdd-th-right">Amount (CNY)</th>
                           </tr>
                         </thead>
@@ -1591,8 +1616,8 @@ const SingleDoubleDrawn: React.FC = () => {
                         <thead>
                           <tr>
                             <th>Size</th>
-                            <th style={{ width: "135px" }}>Weight (viss)</th>
-                            <th style={{ width: "135px" }}>Price (CNY)</th>
+                            <th className="sdd-th-input">Weight (viss)</th>
+                            <th className="sdd-th-input">Price (CNY)</th>
                             <th className="sdd-th-right">Amount (CNY)</th>
                           </tr>
                         </thead>
@@ -1853,7 +1878,7 @@ const SingleDoubleDrawn: React.FC = () => {
                 >
                   {savingRecord ? (
                     <>
-                      <Loader2 className="rf-spin" size={16} /> Saving...
+                      <Loader2 className="sdd-spin" size={16} /> Saving...
                     </>
                   ) : (
                     <>
@@ -1864,8 +1889,9 @@ const SingleDoubleDrawn: React.FC = () => {
               </div>
             </form>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body,
+        )}
     </div>
   );
 };
