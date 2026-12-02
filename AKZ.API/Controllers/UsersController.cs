@@ -153,11 +153,30 @@ public class UsersController : ControllerBase
     [HttpPut("{id}")]
     public async Task<IActionResult> UpdateUser(int id, [FromBody] UpdateUserDto dto)
     {
-        var user = await _context.Users.FindAsync(id);
+        var user = await _context.Users
+            .Include(u => u.Role)
+            .FirstOrDefaultAsync(u => u.Id == id);
 
         if (user == null)
         {
             return NotFound();
+        }
+
+        var targetRole = await _context.Roles.FindAsync(dto.RoleId);
+        if (targetRole == null)
+        {
+            return BadRequest(new { message = "Please select a valid role" });
+        }
+
+        if (user.Role.Name == "Owner" && (targetRole.Name != "Owner" || !dto.IsActive))
+        {
+            var activeOwnerCount = await _context.Users
+                .CountAsync(u => u.IsActive && u.Role.Name == "Owner");
+
+            if (activeOwnerCount <= 1)
+            {
+                return BadRequest(new { message = "Cannot change role or deactivate the last Owner. There must be at least one Owner." });
+            }
         }
 
         user.FullName = dto.FullName;
@@ -175,17 +194,91 @@ public class UsersController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteUser(int id)
     {
-        var user = await _context.Users.FindAsync(id);
+        var user = await _context.Users
+            .Include(u => u.Role)
+            .FirstOrDefaultAsync(u => u.Id == id);
 
         if (user == null)
         {
             return NotFound();
         }
 
+        if (user.Role.Name == "Owner")
+        {
+            var activeOwnerCount = await _context.Users
+                .CountAsync(u => u.IsActive && u.Role.Name == "Owner");
+
+            if (activeOwnerCount <= 1)
+            {
+                return BadRequest(new { message = "Cannot remove the last Owner. There must be at least one Owner." });
+            }
+        }
+
         _context.Users.Remove(user);
         await _context.SaveChangesAsync();
 
         return NoContent();
+    }
+
+    [HttpPost("{id}/change-password")]
+    [Authorize(Roles = "Owner")]
+    public async Task<IActionResult> ChangeStaffPassword(int id, [FromBody] ChangeStaffPasswordDto dto)
+    {
+        var currentUserIdStr = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        if (!int.TryParse(currentUserIdStr, out var currentUserId))
+        {
+            return Forbid();
+        }
+
+        var actingUser = await _context.Users
+            .Include(u => u.Role)
+            .FirstOrDefaultAsync(u => u.Id == currentUserId && u.IsActive);
+
+        if (actingUser == null || actingUser.Role.Name != "Owner")
+        {
+            return Forbid();
+        }
+
+        var targetUser = await _context.Users
+            .Include(u => u.Role)
+            .FirstOrDefaultAsync(u => u.Id == id && u.IsActive);
+
+        if (targetUser == null)
+        {
+            return NotFound(new { message = "Staff member not found" });
+        }
+
+        if (string.IsNullOrWhiteSpace(dto.NewPassword))
+        {
+            return BadRequest(new { message = "New password is required" });
+        }
+
+        if (dto.NewPassword != dto.ConfirmNewPassword)
+        {
+            return BadRequest(new { message = "New password and confirm new password do not match" });
+        }
+
+        if (targetUser.Role.Name == "Owner")
+        {
+            if (string.IsNullOrWhiteSpace(dto.CurrentPassword) ||
+                !BCrypt.Net.BCrypt.Verify(dto.CurrentPassword, targetUser.PasswordHash))
+            {
+                return BadRequest(new { message = "Current password is incorrect" });
+            }
+        }
+        else
+        {
+            if (string.IsNullOrWhiteSpace(dto.OwnerPassword) ||
+                !BCrypt.Net.BCrypt.Verify(dto.OwnerPassword, actingUser.PasswordHash))
+            {
+                return BadRequest(new { message = "Owner password is incorrect" });
+            }
+        }
+
+        targetUser.PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.NewPassword);
+        await _context.SaveChangesAsync();
+
+        return Ok(new { message = "Password changed successfully" });
     }
 
     [HttpGet("{id}/permissions")]

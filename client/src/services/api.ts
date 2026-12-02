@@ -10,6 +10,7 @@ import type {
   User,
   CreateUserDto,
   UpdateUserDto,
+  ChangeStaffPasswordDto,
   Role,
   ProcessingRecord,
   CreateProcessingRecordDto,
@@ -275,6 +276,12 @@ export const usersAPI = {
     permissionIds: number[],
   ): Promise<void> => {
     await api.post(`/users/${id}/permissions`, { permissionIds });
+  },
+  changePassword: async (
+    id: number,
+    data: ChangeStaffPasswordDto,
+  ): Promise<void> => {
+    await api.post(`/users/${id}/change-password`, data);
   },
 };
 

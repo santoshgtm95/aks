@@ -149,6 +149,13 @@ export interface UpdateUserDto {
   warehouseId?: number;
 }
 
+export interface ChangeStaffPasswordDto {
+  currentPassword?: string;
+  ownerPassword?: string;
+  newPassword: string;
+  confirmNewPassword: string;
+}
+
 export interface Role {
   id: number;
   name: string;

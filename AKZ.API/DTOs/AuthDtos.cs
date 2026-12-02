@@ -49,3 +49,11 @@ public class UpdateUserPermissionsDto
 {
     public List<int> PermissionIds { get; set; } = new();
 }
+
+public class ChangeStaffPasswordDto
+{
+    public string? CurrentPassword { get; set; }
+    public string? OwnerPassword { get; set; }
+    public string NewPassword { get; set; } = string.Empty;
+    public string ConfirmNewPassword { get; set; } = string.Empty;
+}

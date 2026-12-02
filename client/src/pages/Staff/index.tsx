@@ -18,11 +18,14 @@ import {
     Pencil,
     UserX,
     AlertCircle,
+    KeyRound,
+    Eye,
+    EyeOff,
 } from 'lucide-react';
 import './index.css';
 
 const Staff: React.FC = () => {
-    const { hasPermission } = useAuth();
+    const { user: currentUser, hasPermission } = useAuth();
     const { showAlert, showConfirm } = useNotification();
     const [users, setUsers] = useState<User[]>([]);
     const [roles, setRoles] = useState<Role[]>([]);
@@ -33,6 +36,21 @@ const Staff: React.FC = () => {
     const [editError, setEditError] = useState('');
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
     const [editingUserId, setEditingUserId] = useState<number | null>(null);
+    const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
+    const [passwordTargetUser, setPasswordTargetUser] = useState<User | null>(null);
+    const [passwordError, setPasswordError] = useState('');
+    const [passwordSubmitting, setPasswordSubmitting] = useState(false);
+    const [passwordFormData, setPasswordFormData] = useState({
+        currentPassword: '',
+        ownerPassword: '',
+        newPassword: '',
+        confirmNewPassword: '',
+    });
+    const [showPasswords, setShowPasswords] = useState({
+        verification: false,
+        newPassword: false,
+        confirmNewPassword: false,
+    });
     const [searchTerm, setSearchTerm] = useState('');
     const [formData, setFormData] = useState<CreateUserDto>({
         username: '',
@@ -111,8 +129,14 @@ const Staff: React.FC = () => {
         }
     };
 
+    const isCurrentUserOwner = currentUser?.roleName === 'Owner';
+    const ownerCount = users.filter((u) => u.roleName === 'Owner').length;
+    const editingUser = users.find((u) => u.id === editingUserId) ?? null;
+    const isLastOwnerEdit = editingUser?.roleName === 'Owner' && ownerCount <= 1;
+
     const handleEdit = (user: User) => {
         setEditingUserId(user.id);
+        setEditError('');
         // Find the roleId by matching roleName from the loaded roles list
         const matchedRole = roles.find(r => r.name === user.roleName);
         setEditFormData({
@@ -128,6 +152,9 @@ const Staff: React.FC = () => {
 
     const handleEditFormChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         const { name, value } = e.target;
+        if (name === 'roleId' && isLastOwnerEdit) {
+            return;
+        }
         setEditFormData((prev) => ({
             ...prev,
             [name]: name === 'roleId' ? parseInt(value) :
@@ -143,9 +170,14 @@ const Staff: React.FC = () => {
 
         if (!editFormData.roleId || editFormData.roleId === 0) { setEditError('Please select a role.'); return; }
 
+        const ownerRole = roles.find(r => r.name === 'Owner');
+        const payload: UpdateUserDto = isLastOwnerEdit && ownerRole
+            ? { ...editFormData, roleId: ownerRole.id }
+            : editFormData;
+
         setSubmitting(true);
         try {
-            await usersAPI.update(editingUserId, editFormData);
+            await usersAPI.update(editingUserId, payload);
             await loadData();
             setIsEditModalOpen(false);
             setEditingUserId(null);
@@ -158,6 +190,78 @@ const Staff: React.FC = () => {
             setEditError(typeof msg === 'string' ? msg : JSON.stringify(msg));
         } finally {
             setSubmitting(false);
+        }
+    };
+
+    const handleOpenPasswordModal = (user: User) => {
+        if (!isCurrentUserOwner) return;
+        setPasswordTargetUser(user);
+        setPasswordFormData({
+            currentPassword: '',
+            ownerPassword: '',
+            newPassword: '',
+            confirmNewPassword: '',
+        });
+        setShowPasswords({
+            verification: false,
+            newPassword: false,
+            confirmNewPassword: false,
+        });
+        setPasswordError('');
+        setIsPasswordModalOpen(true);
+    };
+
+    const handleClosePasswordModal = () => {
+        setIsPasswordModalOpen(false);
+        setPasswordTargetUser(null);
+        setPasswordError('');
+    };
+
+    const handlePasswordSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!passwordTargetUser || !isCurrentUserOwner) return;
+        setPasswordError('');
+
+        const isTargetOwner = passwordTargetUser.roleName === 'Owner';
+        if (isTargetOwner && !passwordFormData.currentPassword.trim()) {
+            setPasswordError('Current password is required.');
+            return;
+        }
+        if (!isTargetOwner && !passwordFormData.ownerPassword.trim()) {
+            setPasswordError('Owner password is required.');
+            return;
+        }
+        if (!passwordFormData.newPassword.trim()) {
+            setPasswordError('New password is required.');
+            return;
+        }
+        if (!passwordFormData.confirmNewPassword.trim()) {
+            setPasswordError('Please confirm the new password.');
+            return;
+        }
+        if (passwordFormData.newPassword !== passwordFormData.confirmNewPassword) {
+            setPasswordError('New password and confirm new password do not match.');
+            return;
+        }
+
+        setPasswordSubmitting(true);
+        try {
+            await usersAPI.changePassword(passwordTargetUser.id, {
+                currentPassword: isTargetOwner ? passwordFormData.currentPassword : undefined,
+                ownerPassword: !isTargetOwner ? passwordFormData.ownerPassword : undefined,
+                newPassword: passwordFormData.newPassword,
+                confirmNewPassword: passwordFormData.confirmNewPassword,
+            });
+            handleClosePasswordModal();
+            showAlert('Success', `Password updated for ${passwordTargetUser.fullName}!`, 'success');
+        } catch (error: any) {
+            const msg = error?.response?.data?.message
+                || error?.response?.data
+                || error?.message
+                || 'Failed to change password.';
+            setPasswordError(typeof msg === 'string' ? msg : JSON.stringify(msg));
+        } finally {
+            setPasswordSubmitting(false);
         }
     };
 
@@ -419,7 +523,9 @@ const Staff: React.FC = () => {
                                         </td>
                                     </tr>
                                 ) : (
-                                    filteredUsers.map((user) => (
+                                    filteredUsers.map((user) => {
+                                        const isLastOwner = user.roleName === 'Owner' && ownerCount <= 1;
+                                        return (
                                         <tr key={user.id}>
                                             <td>
                                                 <span className="staff-badge-name">{user.fullName}</span>
@@ -451,6 +557,7 @@ const Staff: React.FC = () => {
                                                 <div className="staff-action-buttons">
                                                     {hasPermission('Staff.Edit') && (
                                                         <button
+                                                            type="button"
                                                             className="btn-staff-edit"
                                                             onClick={() => handleEdit(user)}
                                                             title="Edit"
@@ -458,11 +565,23 @@ const Staff: React.FC = () => {
                                                             <Pencil size={14} /> Edit
                                                         </button>
                                                     )}
+                                                    {isCurrentUserOwner && (
+                                                        <button
+                                                            type="button"
+                                                            className="btn-staff-password"
+                                                            onClick={() => handleOpenPasswordModal(user)}
+                                                            title="Change Password"
+                                                        >
+                                                            <KeyRound size={14} /> Change Password
+                                                        </button>
+                                                    )}
                                                     {hasPermission('Staff.Delete') && (
                                                         <button
+                                                            type="button"
                                                             className="btn-staff-delete"
                                                             onClick={() => handleDelete(user.id)}
-                                                            title="Deactivate"
+                                                            disabled={isLastOwner}
+                                                            title={isLastOwner ? 'At least one Owner is required' : 'Deactivate'}
                                                         >
                                                             <UserX size={14} /> Remove
                                                         </button>
@@ -470,7 +589,8 @@ const Staff: React.FC = () => {
                                                 </div>
                                             </td>
                                         </tr>
-                                    ))
+                                        );
+                                    })
                                 )}
                             </tbody>
                         </table>
@@ -518,14 +638,25 @@ const Staff: React.FC = () => {
                             <label className="staff-label">Role</label>
                             <div className="staff-input-field-wrapper">
                                 <ShieldCheck className="staff-input-icon" size={16} />
-                                <select name="roleId" className="staff-control staff-control-with-icon staff-control-select"
-                                    value={editFormData.roleId} onChange={handleEditFormChange} required>
+                                <select
+                                    name="roleId"
+                                    className="staff-control staff-control-with-icon staff-control-select"
+                                    value={editFormData.roleId}
+                                    onChange={handleEditFormChange}
+                                    disabled={isLastOwnerEdit}
+                                    required
+                                >
                                     <option value="0">-- Select Role --</option>
                                     {roles.map(role => (
                                         <option key={role.id} value={role.id}>{role.name}</option>
                                     ))}
                                 </select>
                             </div>
+                            {isLastOwnerEdit && (
+                                <span className="staff-field-hint">
+                                    At least one Owner is required; this role cannot be changed.
+                                </span>
+                            )}
                         </div>
 
                         <div className="staff-input-group" style={{ gridColumn: '1 / -1' }}>
@@ -565,6 +696,126 @@ const Staff: React.FC = () => {
                         </button>
                     </div>
                 </form>
+            </Modal>
+
+            {/* Change Password Modal (Owner Only) */}
+            <Modal
+                isOpen={isPasswordModalOpen && isCurrentUserOwner && !!passwordTargetUser}
+                onClose={handleClosePasswordModal}
+                title="Change Password"
+                maxWidth="480px"
+            >
+                {passwordTargetUser && (() => {
+                    const isTargetOwner = passwordTargetUser.roleName === 'Owner';
+                    const passwordFields: Array<{
+                        key: 'currentPassword' | 'ownerPassword' | 'newPassword' | 'confirmNewPassword';
+                        toggleKey: 'verification' | 'newPassword' | 'confirmNewPassword';
+                        label: string;
+                        placeholder: string;
+                    }> = [
+                        isTargetOwner
+                            ? {
+                                key: 'currentPassword',
+                                toggleKey: 'verification',
+                                label: 'Current Password',
+                                placeholder: 'Enter current password',
+                            }
+                            : {
+                                key: 'ownerPassword',
+                                toggleKey: 'verification',
+                                label: 'Owner Password',
+                                placeholder: 'Enter owner password',
+                            },
+                        {
+                            key: 'newPassword',
+                            toggleKey: 'newPassword',
+                            label: 'New Password',
+                            placeholder: 'Enter new password',
+                        },
+                        {
+                            key: 'confirmNewPassword',
+                            toggleKey: 'confirmNewPassword',
+                            label: 'Confirm New Password',
+                            placeholder: 'Confirm new password',
+                        },
+                    ];
+
+                    return (
+                        <form onSubmit={handlePasswordSubmit} className="staff-form">
+                            <div className="staff-password-target">
+                                <div>
+                                    <div className="staff-password-target-name">{passwordTargetUser.fullName}</div>
+                                    <div className="staff-password-target-username">@{passwordTargetUser.username}</div>
+                                </div>
+                                <span className="staff-badge-role">{passwordTargetUser.roleName}</span>
+                            </div>
+
+                            <div className="staff-form-grid">
+                                {passwordFields.map((field) => {
+                                    const isVisible = showPasswords[field.toggleKey];
+                                    return (
+                                        <div key={field.key} className="staff-input-group">
+                                            <label className="staff-label">{field.label}</label>
+                                            <div className="staff-input-field-wrapper">
+                                                <Lock className="staff-input-icon" size={16} />
+                                                <input
+                                                    type={isVisible ? 'text' : 'password'}
+                                                    className="staff-control staff-control-with-icon staff-control-with-toggle"
+                                                    value={passwordFormData[field.key]}
+                                                    onChange={(e) => setPasswordFormData((prev) => ({
+                                                        ...prev,
+                                                        [field.key]: e.target.value,
+                                                    }))}
+                                                    placeholder={field.placeholder}
+                                                    required
+                                                />
+                                                <button
+                                                    type="button"
+                                                    className="staff-password-toggle"
+                                                    onClick={() => setShowPasswords((prev) => ({
+                                                        ...prev,
+                                                        [field.toggleKey]: !prev[field.toggleKey],
+                                                    }))}
+                                                    aria-label={isVisible ? `Hide ${field.label}` : `Show ${field.label}`}
+                                                >
+                                                    {isVisible ? <EyeOff size={16} /> : <Eye size={16} />}
+                                                </button>
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+
+                            <div className="staff-modal-actions">
+                                {passwordError && (
+                                    <div style={{
+                                        display: 'flex', alignItems: 'center', gap: 8,
+                                        background: '#fef2f2', border: '1px solid #fecaca',
+                                        borderRadius: 8, padding: '8px 12px',
+                                        color: '#dc2626', fontSize: 13, fontWeight: 600, flex: 1,
+                                    }}>
+                                        <AlertCircle size={14} />
+                                        {passwordError}
+                                    </div>
+                                )}
+                                <button
+                                    type="button"
+                                    className="btn-staff-modal-cancel"
+                                    onClick={handleClosePasswordModal}
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    type="submit"
+                                    className="btn-staff-modal-submit"
+                                    disabled={passwordSubmitting}
+                                >
+                                    {passwordSubmitting ? 'Updating...' : 'Change Password'}
+                                </button>
+                            </div>
+                        </form>
+                    );
+                })()}
             </Modal>
         </div>
     );
