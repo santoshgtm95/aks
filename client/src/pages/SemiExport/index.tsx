@@ -27,7 +27,6 @@ import {
   Search,
   Sparkles,
   DollarSign,
-  Trash2,
   FileText,
   CheckCircle,
   ChevronDown,
@@ -1546,22 +1545,6 @@ const SemiExport: React.FC = () => {
       );
     } finally {
       setSaving(false);
-    }
-  };
-
-  const handleDeleteExport = async (ids: number[]) => {
-    if (
-      !window.confirm(
-        "Are you sure you want to delete this Semi Export record?",
-      )
-    )
-      return;
-    try {
-      await Promise.all(ids.map((id) => semiExportAPI.delete(id)));
-      await loadData();
-    } catch (err) {
-      console.error("Failed to delete export:", err);
-      alert("Failed to delete record");
     }
   };
 
@@ -4244,13 +4227,12 @@ const SemiExport: React.FC = () => {
                         <th className="rf-th-right">Worker Fees</th>
                         <th className="rf-th-right">Total Amount</th>
                         <th>Remark</th>
-                        <th style={{ textAlign: "center" }}>Actions</th>
                       </tr>
                     </thead>
                     <tbody>
                       {filteredHistory.length === 0 ? (
                         <tr>
-                          <td colSpan={6} className="rf-empty-row">
+                          <td colSpan={5} className="rf-empty-row">
                             <Package
                               size={44}
                               className="rf-empty-icon"
@@ -4367,32 +4349,6 @@ const SemiExport: React.FC = () => {
                                 title={group.remark}
                               >
                                 {group.remark || "—"}
-                              </td>
-                              <td
-                                style={{
-                                  padding: "12px 16px",
-                                  textAlign: "center",
-                                }}
-                              >
-                                {hasPermission("SemiExport.Delete") && (
-                                  <button
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      handleDeleteExport(group.ids);
-                                    }}
-                                    className="btn btn-danger"
-                                    style={{
-                                      padding: "6px 10px",
-                                      borderRadius: "6px",
-                                      cursor: "pointer",
-                                      display: "inline-flex",
-                                      alignItems: "center",
-                                      justifyContent: "center",
-                                    }}
-                                  >
-                                    <Trash2 size={13} />
-                                  </button>
-                                )}
                               </td>
                             </tr>
                           );

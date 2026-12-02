@@ -720,8 +720,12 @@ export const ledgerAPI = {
     const response = await api.post<LedgerDto>("/ledger", data);
     return response.data;
   },
-  delete: async (id: number): Promise<void> => {
-    await api.delete(`/ledger/${id}`);
+  delete: async (id: number, purchaseRecordIds?: number[]): Promise<void> => {
+    await api.delete(`/ledger/${id}`, {
+      params: purchaseRecordIds?.length
+        ? { purchaseRecordIds: purchaseRecordIds.join(",") }
+        : undefined,
+    });
   },
 };
 

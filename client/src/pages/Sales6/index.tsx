@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useMemo, useCallback } from "react";
 import { useAuth } from "../../context/AuthContext";
+import { useNotification } from "../../context/NotificationContext";
 import { useLongPoll } from "../../hooks/useLongPoll";
 import {
   ledgerAPI,
@@ -101,6 +102,7 @@ const emptySizeMap = () =>
 
 const Sales6: React.FC = () => {
   const { hasPermission } = useAuth();
+  const { showConfirm } = useNotification();
   const [ledgers, setLedgers] = useState<LedgerDto[]>([]);
   const [sddRecords, setSddRecords] = useState<SingleDoubleDrawnRecord[]>([]);
   const [purchaseRecords, setPurchaseRecords] = useState<
@@ -860,15 +862,38 @@ const Sales6: React.FC = () => {
     }
   };
 
-  const handleDeleteLedger = async (id: number) => {
-    if (!window.confirm("Are you sure you want to delete this ledger?")) return;
-    try {
-      await ledgerAPI.delete(id);
-      loadData();
-      if (selectedLedgerId === id) setSelectedLedgerId(null);
-    } catch (error) {
-      console.error("Failed to delete ledger:", error);
-    }
+  const canDeleteLedger =
+    hasPermission("Sales6.Delete") || hasPermission("Ledger.Delete");
+
+  const handleDeleteLedger = (ledger: LedgerDto) => {
+    showConfirm(
+      "Delete Ledger",
+      `Are you sure you want to delete "${ledger.ledgerName}"? Its Semi Export history will also be deleted and its batches will return to Semi Export's Sorted Batches.`,
+      async () => {
+        try {
+          const markerNames = ledger.markers.map((m) => m.markerName);
+          const purchaseIds = getPurchaseRecordsForMarkers(markerNames).map(
+            (r) => r.id,
+          );
+          await ledgerAPI.delete(ledger.id, purchaseIds);
+          if (selectedLedgerId === ledger.id) setSelectedLedgerId(null);
+          await loadData();
+          setSuccessMessage(
+            `Ledger "${ledger.ledgerName}" deleted and returned to Semi Export.`,
+          );
+          setIsSuccessModalOpen(true);
+        } catch (error: any) {
+          console.error("Failed to delete ledger:", error);
+          const msg =
+            error?.response?.data?.message ||
+            error?.response?.data ||
+            "Failed to delete ledger. Please try again.";
+          setErrorMessage(typeof msg === "string" ? msg : JSON.stringify(msg));
+          setIsErrorModalOpen(true);
+        }
+      },
+      "danger",
+    );
   };
 
   const filteredLedgers = useMemo(() => {
@@ -1086,7 +1111,23 @@ const Sales6: React.FC = () => {
                   >
                     <div className="card-header">
                       <span className="card-marker">{ledger.ledgerName}</span>
-                      <ChevronRight size={16} color="#cbd5e1" />
+                      <div className="card-header-actions">
+                        {canDeleteLedger && (
+                          <button
+                            type="button"
+                            className="btn-ledger-card-delete"
+                            title="Delete Ledger"
+                            aria-label={`Delete ledger ${ledger.ledgerName}`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleDeleteLedger(ledger);
+                            }}
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        )}
+                        <ChevronRight size={16} color="#cbd5e1" />
+                      </div>
                     </div>
                     <div className="card-date">
                       {new Date(ledger.date).toLocaleDateString()}
@@ -1126,9 +1167,9 @@ const Sales6: React.FC = () => {
               </div>
 
               <div className="rf-header-right">
-                {selectedLedger && hasPermission("Ledger.Delete") && (
+                {selectedLedger && canDeleteLedger && (
                   <button
-                    onClick={() => handleDeleteLedger(selectedLedger.id)}
+                    onClick={() => handleDeleteLedger(selectedLedger)}
                     className="btn btn-danger"
                     style={{
                       display: "flex",

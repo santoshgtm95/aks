@@ -215,6 +215,7 @@ public class SemiExportController : ControllerBase
 
         _context.SemiExportRecords.Remove(record);
         await _context.SaveChangesAsync();
+        _notifier.NotifyChange();
 
         return NoContent();
     }
