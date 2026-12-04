@@ -163,7 +163,7 @@ public class ProcessingController : ControllerBase
         {
             string productUnit = (product.Unit ?? "").ToLower().Trim();
             bool isProductKg = productUnit.Contains("kg") || productUnit.Contains("kilogram");
-            decimal processedWeightInProductUnit = isProductKg ? categorizedWeight * 1.633m : categorizedWeight;
+            decimal processedWeightInProductUnit = isProductKg ? Math.Round(categorizedWeight * 1.633m, 3) : categorizedWeight;
 
             product.RemainingWeight -= processedWeightInProductUnit;
             if (Math.Abs(product.RemainingWeight) < 0.0001m) product.RemainingWeight = 0;
@@ -358,9 +358,9 @@ public class ProcessingController : ControllerBase
         }
         else
         {
-            decimal oldDeduction = isProductKg ? oldCategorizedWeight * 1.633m : oldCategorizedWeight;
+            decimal oldDeduction = isProductKg ? Math.Round(oldCategorizedWeight * 1.633m, 3) : oldCategorizedWeight;
             product.RemainingWeight += oldDeduction;
-            decimal newDeduction = isProductKg ? newCategorizedWeight * 1.633m : newCategorizedWeight;
+            decimal newDeduction = isProductKg ? Math.Round(newCategorizedWeight * 1.633m, 3) : newCategorizedWeight;
             product.RemainingWeight -= newDeduction;
         }
 
@@ -500,7 +500,7 @@ public class ProcessingController : ControllerBase
         {
             string productUnit = (record.Product.Unit ?? "").ToLower().Trim();
             bool isProductKg = productUnit.Contains("kg") || productUnit.Contains("kilogram");
-            decimal restoreWeight = isProductKg ? oldCategorizedWeight * 1.633m : oldCategorizedWeight;
+            decimal restoreWeight = isProductKg ? Math.Round(oldCategorizedWeight * 1.633m, 3) : oldCategorizedWeight;
             record.Product.RemainingWeight += restoreWeight;
         }
 

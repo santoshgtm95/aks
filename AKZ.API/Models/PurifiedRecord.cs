@@ -22,7 +22,7 @@ public class PurifiedRecord : BaseEntity
 
     public double Count { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Weight { get; set; }
 
     public int? PlaceId { get; set; }
@@ -44,7 +44,7 @@ public class PurifiedRecord : BaseEntity
     // Remaining stock of purified hair for further processing (Refinement, etc.)
     public double RemainingCount { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemainingWeight { get; set; }
 
     [Column(TypeName = "decimal(18,2)")]

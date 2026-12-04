@@ -16,7 +16,7 @@ public class SemiExportPurchase : BaseEntity
     [MaxLength(255)]
     public string Contact { get; set; } = string.Empty;
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal TotalReceiveWeight { get; set; }
 
     [Required]

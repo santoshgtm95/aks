@@ -299,7 +299,7 @@ public class RefinementController : ControllerBase
             .SumAsync(r => r.Count);
 
         decimal unitWeight = (decimal)purifiedRecord.Count > 0 ? purifiedRecord.Weight / (decimal)purifiedRecord.Count : 0;
-        double count = unitWeight > 0 ? (double)(dto.Weight / unitWeight) : dto.Count;
+        double count = Math.Round(unitWeight > 0 ? (double)(dto.Weight / unitWeight) : dto.Count, 3);
 
         double actualRemaining = purifiedRecord.RemainingCount - usedSoFar;
         if (count > actualRemaining)
@@ -357,7 +357,7 @@ public class RefinementController : ControllerBase
         decimal unitWeight = (decimal)process.PurifiedRecord.Count > 0
             ? process.PurifiedRecord.Weight / (decimal)process.PurifiedRecord.Count
             : 0;
-        double count = unitWeight > 0 ? (double)(dto.Weight / unitWeight) : dto.Count;
+        double count = Math.Round(unitWeight > 0 ? (double)(dto.Weight / unitWeight) : dto.Count, 3);
 
         var refiningProcess = new RefiningProcess
         {
@@ -427,7 +427,7 @@ public class RefinementController : ControllerBase
         decimal unitWeight = (decimal)refiningProcess.PurifiedRecord.Count > 0
             ? refiningProcess.PurifiedRecord.Weight / (decimal)refiningProcess.PurifiedRecord.Count
             : 0;
-        double count = unitWeight > 0 ? (double)(dto.Weight / unitWeight) : dto.Count;
+        double count = Math.Round(unitWeight > 0 ? (double)(dto.Weight / unitWeight) : dto.Count, 3);
 
         decimal assignedWeight = refiningProcess.RefinementProcess?.Weight ?? refiningProcess.Weight;
         decimal calculatedLostWeight = (assignedWeight > 0 && dto.Weight > 0)
@@ -499,7 +499,7 @@ public class RefinementController : ControllerBase
         decimal unitWeight = (decimal)record.PurifiedRecord.Count > 0
             ? record.PurifiedRecord.Weight / (decimal)record.PurifiedRecord.Count
             : 0;
-        double count = unitWeight > 0 ? (double)(dto.Weight / unitWeight) : dto.Count;
+        double count = Math.Round(unitWeight > 0 ? (double)(dto.Weight / unitWeight) : dto.Count, 3);
 
         decimal assignedWeight = record.RefinementProcess?.Weight
             ?? record.RefiningProcess?.RefinementProcess?.Weight

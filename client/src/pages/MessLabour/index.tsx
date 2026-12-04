@@ -146,7 +146,7 @@ const MessLabour: React.FC = () => {
       // WashGradingRecord.remainingWeight is always in viss
       const rwViss = selectedWashRecord.remainingWeight;
       const calcCount = Number(
-        (rwViss / Number(formData.unitWeight)).toFixed(4),
+        (rwViss / Number(formData.unitWeight)).toFixed(3),
       );
       setFormData((prev) => ({ ...prev, count: calcCount.toString() }));
     } else {
@@ -899,7 +899,7 @@ const MessLabour: React.FC = () => {
                         color: "#2563eb",
                       }}
                     >
-                      {record.remainingWeight.toFixed(4)} viss
+                      {record.remainingWeight.toFixed(3)} viss
                     </span>
                   </div>
                 </div>
@@ -1030,7 +1030,7 @@ const MessLabour: React.FC = () => {
                           color: "#0f172a",
                         }}
                       >
-                        {selectedWashRecord.remainingWeight.toFixed(4)}{" "}
+                        {selectedWashRecord.remainingWeight.toFixed(3)}{" "}
                         <span
                           style={{
                             fontSize: "12px",
@@ -1115,7 +1115,7 @@ const MessLabour: React.FC = () => {
                             <label className="cu-label">Total Weight</label>
                             <div className="cu-value-wrapper">
                               <span className="cu-computed">
-                                {totals.total.toFixed(4)}
+                                {totals.total.toFixed(3)}
                               </span>
                               <span className="cu-unit">viss</span>
                             </div>
@@ -1130,7 +1130,7 @@ const MessLabour: React.FC = () => {
                                 }}
                               >
                                 Diff: {totals.diff > 0 ? "+" : ""}
-                                {totals.diff.toFixed(4)} viss
+                                {totals.diff.toFixed(3)} viss
                               </p>
                             )}
                           </div>
@@ -1277,7 +1277,7 @@ const MessLabour: React.FC = () => {
                             className="rw-form-control lost-weight-input"
                             value={formData.lossWeight || ""}
                             onChange={handleInputChange}
-                            placeholder="0.0000"
+                            placeholder="0.000"
                           />
                         </div>
                       </div>
@@ -1295,13 +1295,13 @@ const MessLabour: React.FC = () => {
                           <Calculator size={24} />
                           <span>Weight Balance:</span>
                           <span>
-                            {totals.rwViss.toFixed(4)} -{" "}
-                            {totals.categorizedWeight.toFixed(4)}
+                            {totals.rwViss.toFixed(3)} -{" "}
+                            {totals.categorizedWeight.toFixed(3)}
                           </span>
                           <span>=</span>
                         </div>
                         <div className="calc-right">
-                          {totals.remainingWeight.toFixed(4)} viss
+                          {totals.remainingWeight.toFixed(3)} viss
                         </div>
                       </div>
 
@@ -1317,12 +1317,12 @@ const MessLabour: React.FC = () => {
                           <Calculator size={24} />
                           <span>Remaining Count:</span>
                           <span>
-                            {formData.count} - {totals.catSum.toFixed(4)}
+                            {formData.count} - {totals.catSum.toFixed(3)}
                           </span>
                           <span>=</span>
                         </div>
                         <div className="calc-right">
-                          {totals.remainingCount.toFixed(4)}
+                          {totals.remainingCount.toFixed(3)}
                         </div>
                       </div>
                     </div>
@@ -1805,7 +1805,7 @@ const MessLabour: React.FC = () => {
               <div className="em-info-chip">
                 <span className="em-info-label">Unit Weight</span>
                 <span className="em-info-value">
-                  {editingRecord.unitWeight.toFixed(4)} viss
+                  {editingRecord.unitWeight.toFixed(3)} viss
                 </span>
               </div>
               <div className="em-info-chip">
@@ -1925,7 +1925,7 @@ const MessLabour: React.FC = () => {
                                   e.target.value,
                                 )
                               }
-                              placeholder="0.0000"
+                              placeholder="0.000"
                               step="0.0001"
                             />
                           </div>
@@ -1967,7 +1967,7 @@ const MessLabour: React.FC = () => {
                           lossWeight: Number(e.target.value) || 0,
                         }))
                       }
-                      placeholder="0.0000"
+                      placeholder="0.000"
                     />
                   </div>
                 </div>
@@ -2131,12 +2131,12 @@ const MessLabour: React.FC = () => {
                     <div className="em-sum-chip em-sum-weight">
                       <span className="em-sum-label">Remaining Weight</span>
                       <span className="em-sum-val">
-                        {remainingWeight.toFixed(4)}
+                        {remainingWeight.toFixed(3)}
                       </span>
                       <span className="em-sum-sub">
                         viss
                         {isKg
-                          ? ` (${(remainingWeight * 1.633).toFixed(4)} kg)`
+                          ? ` (${(remainingWeight * 1.633).toFixed(3)} kg)`
                           : ""}
                       </span>
                     </div>
@@ -2217,7 +2217,7 @@ const MessLabour: React.FC = () => {
               <div className="vm-stat-card">
                 <span className="vm-stat-label">Unit Weight</span>
                 <span className="vm-stat-value">
-                  {viewingRecord.unitWeight.toFixed(4)} viss
+                  {viewingRecord.unitWeight.toFixed(3)} viss
                 </span>
               </div>
               <div className="vm-stat-card">
@@ -2246,7 +2246,7 @@ const MessLabour: React.FC = () => {
               <div className="vm-highlight-box highlight-blue">
                 <div className="vm-hl-label">Remaining Count</div>
                 <div className="vm-hl-value">
-                  {viewingRecord.remainingCount?.toFixed(4) || "0.0000"}{" "}
+                  {viewingRecord.remainingCount?.toFixed(3) || "0.000"}{" "}
                   <span className="vm-hl-unit">bundles</span>
                 </div>
                 <div className="vm-hl-desc">
@@ -2256,7 +2256,7 @@ const MessLabour: React.FC = () => {
               <div className="vm-highlight-box highlight-green">
                 <div className="vm-hl-label">Remaining Weight</div>
                 <div className="vm-hl-value">
-                  {viewingRecord.remainingWeight.toFixed(4)}{" "}
+                  {viewingRecord.remainingWeight.toFixed(3)}{" "}
                   <span className="vm-hl-unit">viss</span>
                 </div>
                 <div className="vm-hl-desc">weight available for sales</div>
@@ -2405,7 +2405,7 @@ const MessLabour: React.FC = () => {
               <div className="vm-total-item">
                 <span className="vm-total-label">Total Weight</span>
                 <span className="vm-total-value">
-                  {viewingRecord.totalWeight.toFixed(4)}{" "}
+                  {viewingRecord.totalWeight.toFixed(3)}{" "}
                   <span className="vm-total-unit">viss</span>
                 </span>
               </div>
@@ -2415,7 +2415,7 @@ const MessLabour: React.FC = () => {
                   className={`vm-total-diff ${viewingRecord.difference > 0.1 || viewingRecord.difference < -0.1 ? "diff-error" : "diff-success"}`}
                 >
                   {viewingRecord.difference > 0 ? "+" : ""}
-                  {viewingRecord.difference.toFixed(4)} viss
+                  {viewingRecord.difference.toFixed(3)} viss
                 </span>
               </div>
             </div>

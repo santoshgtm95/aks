@@ -13,7 +13,7 @@ public class ImportedSemiExport : BaseEntity
     [MaxLength(200)]
     public string MarkerName { get; set; } = string.Empty;
 
-    [Column(TypeName = "decimal(18,2)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal TotalSortedWeight { get; set; }
 
     [Required]

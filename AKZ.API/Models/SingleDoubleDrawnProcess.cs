@@ -22,10 +22,10 @@ public class SingleDoubleDrawnProcess : BaseEntity
     [Required]
     public string Category { get; set; } = string.Empty;
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Weight { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemainingWeight { get; set; }
 
     public int? WorkerId { get; set; }

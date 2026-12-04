@@ -279,7 +279,7 @@ public class SemiExportController : ControllerBase
                         Date = washGradingRecord.Date,
                         HowUsed = $"Wash & Grading process loss ({washGradingRecord.Weight:0.###} viss processed{workerText})",
                         WeightViss = washGradingRecord.LostWeight,
-                        WeightKg = washGradingRecord.LostWeight * vissToKg
+                        WeightKg = Math.Round(washGradingRecord.LostWeight * vissToKg, 3)
                     });
                 }
 
@@ -297,7 +297,7 @@ public class SemiExportController : ControllerBase
                         Date = processingRecord.Date,
                         HowUsed = $"Color sorting loss ({processingRecord.TotalWeight:0.###} viss total{workerText})",
                         WeightViss = processingRecord.LossWeight,
-                        WeightKg = processingRecord.LossWeight * vissToKg
+                        WeightKg = Math.Round(processingRecord.LossWeight * vissToKg, 3)
                     });
                 }
 
@@ -319,7 +319,7 @@ public class SemiExportController : ControllerBase
                         Date = rr?.Date ?? r.Date,
                         HowUsed = $"Refinement (Girdle-bush) lost weight ({rrDetail})",
                         WeightViss = rrLost,
-                        WeightKg = rrLost * vissToKg
+                        WeightKg = Math.Round(rrLost * vissToKg, 3)
                     });
                 }
 
@@ -332,7 +332,7 @@ public class SemiExportController : ControllerBase
                         Date = rr?.RefiningProcess?.Date ?? rr?.Date ?? r.Date,
                         HowUsed = $"Refinement (Girdle-bush) spoilage weight ({rrDetail})",
                         WeightViss = rrSpoilage,
-                        WeightKg = rrSpoilage * vissToKg
+                        WeightKg = Math.Round(rrSpoilage * vissToKg, 3)
                     });
                 }
 
@@ -345,7 +345,7 @@ public class SemiExportController : ControllerBase
                         Date = rr?.RefiningProcess?.Date ?? rr?.Date ?? r.Date,
                         HowUsed = $"Refinement (Girdle-bush) return weight ({rrDetail})",
                         WeightViss = rrReturn,
-                        WeightKg = rrReturn * vissToKg
+                        WeightKg = Math.Round(rrReturn * vissToKg, 3)
                     });
                 }
 
@@ -363,7 +363,7 @@ public class SemiExportController : ControllerBase
                         Date = r.Date,
                         HowUsed = $"Size sorting lost weight ({sddDetail})",
                         WeightViss = r.SingleDoubleLostWeight,
-                        WeightKg = r.SingleDoubleLostWeight * vissToKg
+                        WeightKg = Math.Round(r.SingleDoubleLostWeight * vissToKg, 3)
                     });
                 }
 
@@ -376,7 +376,7 @@ public class SemiExportController : ControllerBase
                         Date = r.Date,
                         HowUsed = $"Size sorting 2\" Spoilage ({sddDetail})",
                         WeightViss = r.SpoilageSize,
-                        WeightKg = r.SpoilageSize * vissToKg
+                        WeightKg = Math.Round(r.SpoilageSize * vissToKg, 3)
                     });
                 }
 
@@ -389,7 +389,7 @@ public class SemiExportController : ControllerBase
                         Date = r.Date,
                         HowUsed = $"Size sorting 2\" Return ({sddDetail})",
                         WeightViss = r.ReturnSize,
-                        WeightKg = r.ReturnSize * vissToKg
+                        WeightKg = Math.Round(r.ReturnSize * vissToKg, 3)
                     });
                 }
             }
@@ -417,7 +417,7 @@ public class SemiExportController : ControllerBase
                         Date = pr.SemiExportPurchaseProcessing?.CreatedAt ?? pr.ReceiveDateTime,
                         HowUsed = $"Purchase processing loss ({pr.AssignWeight:0.###} viss assigned, {detail})",
                         WeightViss = pr.LostWeight,
-                        WeightKg = pr.LostWeight * vissToKg
+                        WeightKg = Math.Round(pr.LostWeight * vissToKg, 3)
                     });
                 }
 
@@ -430,7 +430,7 @@ public class SemiExportController : ControllerBase
                         Date = pr.CreatedAt,
                         HowUsed = $"Purchase sorting \"Lost\" size ({detail})",
                         WeightViss = pr.LostSizeWeight,
-                        WeightKg = pr.LostSizeWeight * vissToKg
+                        WeightKg = Math.Round(pr.LostSizeWeight * vissToKg, 3)
                     });
                 }
 
@@ -443,7 +443,7 @@ public class SemiExportController : ControllerBase
                         Date = pr.CreatedAt,
                         HowUsed = $"Purchase sorting \"Spoilage\" size ({detail})",
                         WeightViss = pr.SpoilageWeight,
-                        WeightKg = pr.SpoilageWeight * vissToKg
+                        WeightKg = Math.Round(pr.SpoilageWeight * vissToKg, 3)
                     });
                 }
 
@@ -456,7 +456,7 @@ public class SemiExportController : ControllerBase
                         Date = pr.CreatedAt,
                         HowUsed = $"Purchase sorting \"Return\" size ({detail})",
                         WeightViss = pr.ReturnWeight,
-                        WeightKg = pr.ReturnWeight * vissToKg
+                        WeightKg = Math.Round(pr.ReturnWeight * vissToKg, 3)
                     });
                 }
             }

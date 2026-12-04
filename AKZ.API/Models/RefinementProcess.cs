@@ -22,12 +22,12 @@ public class RefinementProcess : BaseEntity
 
     public double Count { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Weight { get; set; }
 
     public double RemainingCountAfter { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemainingWeightAfter { get; set; }
 
     public int? RefinementWorkerId { get; set; }

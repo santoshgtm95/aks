@@ -407,7 +407,7 @@ const WashGrading: React.FC = () => {
                       <div className="wg-stat">
                         <span className="wg-stat-label">Weight</span>
                         <span className="wg-stat-value wg-stat-blue">
-                          {vissWeight.toFixed(4)}{" "}
+                          {vissWeight.toFixed(3)}{" "}
                           <span className="wg-stat-unit">viss</span>
                         </span>
                       </div>

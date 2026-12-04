@@ -427,7 +427,7 @@ const Purification: React.FC = () => {
                       <div className="rf-stat rf-stat-right">
                         <span className="rf-stat-label">Unit Wt</span>
                         <span className="rf-stat-value rf-stat-purple">
-                          {avail.unitWeight.toFixed(4)}
+                          {avail.unitWeight.toFixed(3)}
                         </span>
                       </div>
                     </div>

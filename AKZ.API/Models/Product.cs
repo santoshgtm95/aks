@@ -25,7 +25,7 @@ public class Product : BaseEntity
     public string Unit { get; set; } = string.Empty; // kg or viss
 
     [Required]
-    [Column(TypeName = "decimal(18,2)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Weight { get; set; }
 
     [Required]
@@ -36,7 +36,7 @@ public class Product : BaseEntity
     [MaxLength(3)]
     public string Currency { get; set; } = "MMK"; // CNY, MMK, INR
 
-    [Column(TypeName = "decimal(18,2)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemainingWeight { get; set; }
 
     public bool IsActive { get; set; } = true;

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using AKZ.API.Data;
@@ -144,14 +144,14 @@ public class SalesController : ControllerBase
         if (isProductKg && !isSaleKg)
         {
             // Product registered in KG, selling in Viss -> 1 viss = 1.633 kg
-            soldInProductUnit = dto.Weight * VISS_TO_KG;
-            adjInProductUnit = dto.PlusMinusWeight * VISS_TO_KG;
+            soldInProductUnit = Math.Round(dto.Weight * VISS_TO_KG, 3);
+            adjInProductUnit = Math.Round(dto.PlusMinusWeight * VISS_TO_KG, 3);
         }
         else if (!isProductKg && isSaleKg)
         {
             // Product registered in Viss, selling in KG -> 1 kg = 1 / 1.633 viss
-            soldInProductUnit = dto.Weight / VISS_TO_KG;
-            adjInProductUnit = dto.PlusMinusWeight / VISS_TO_KG;
+            soldInProductUnit = Math.Round(dto.Weight / VISS_TO_KG, 3);
+            adjInProductUnit = Math.Round(dto.PlusMinusWeight / VISS_TO_KG, 3);
         }
 
         decimal newRemaining = (product.RemainingWeight + adjInProductUnit) - soldInProductUnit;
@@ -165,7 +165,7 @@ public class SalesController : ControllerBase
             newRemaining = 0;
         }
 
-        decimal roundedRemaining = Math.Round(newRemaining, 2);
+        decimal roundedRemaining = Math.Round(newRemaining, 3);
 
         var sale = new Sale
         {
@@ -254,11 +254,11 @@ public class SalesController : ControllerBase
 
                 if (isProductKg && !isSaleKg)
                 {
-                    restoreWeight = netSold * VISS_TO_KG;
+                    restoreWeight = Math.Round(netSold * VISS_TO_KG, 3);
                 }
                 else if (!isProductKg && isSaleKg)
                 {
-                    restoreWeight = netSold / VISS_TO_KG;
+                    restoreWeight = Math.Round(netSold / VISS_TO_KG, 3);
                 }
 
                 sale.Product.RemainingWeight = Math.Round(sale.Product.RemainingWeight + restoreWeight, 2);

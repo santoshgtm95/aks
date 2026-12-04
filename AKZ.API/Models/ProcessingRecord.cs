@@ -28,78 +28,78 @@ public class ProcessingRecord : BaseEntity
     public double Count { get; set; }
     public double RemainingCount { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal UnitWeight { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RedWeight { get; set; }
     public double RedCount { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal WhiteWeight { get; set; }
     public double WhiteCount { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal NaturalWeight { get; set; }
     public double NaturalCount { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal NaturalWhiteWeight { get; set; }
     public double NaturalWhiteCount { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal ArtificialWeight { get; set; }
     public double ArtificialCount { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RegularWeight { get; set; }
     public double RegularCount { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal BlackWeight { get; set; }
     public double BlackCount { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RegularExtraWeight { get; set; }
     public double RegularExtraCount { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal BlackExtraWeight { get; set; }
     public double BlackExtraCount { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal WhiteExtraWeight { get; set; }
     public double WhiteExtraCount { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal NaturalWhiteExtraWeight { get; set; }
     public double NaturalWhiteExtraCount { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal OffCutsWeight { get; set; }
     public double OffCutsCount { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal ReclaimedWeight { get; set; }
     public double ReclaimedCount { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal FluffWeight { get; set; }
     public double FluffCount { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal LossWeight { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal TotalWeight { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemainingWeight { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal? RemainingWeightKg { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Difference { get; set; }
 
     // Remaining counts per category
@@ -119,33 +119,33 @@ public class ProcessingRecord : BaseEntity
     public double RemFluffCount { get; set; }
 
     // Remaining weights per category
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemRedWeight { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemWhiteWeight { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemNaturalWeight { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemNaturalWhiteWeight { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemArtificialWeight { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemRegularWeight { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemBlackWeight { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemRegularExtraWeight { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemBlackExtraWeight { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemWhiteExtraWeight { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemNaturalWhiteExtraWeight { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemOffCutsWeight { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemReclaimedWeight { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemFluffWeight { get; set; }
 
     [Column(TypeName = "decimal(18,2)")]

@@ -22,12 +22,12 @@ public class PurificationProcess : BaseEntity
 
     public double PurifyCount { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal PurifyWeight { get; set; }
 
     public double RemainingCountAfter { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemainingWeightAfter { get; set; }
 
     public int? PlaceId { get; set; }

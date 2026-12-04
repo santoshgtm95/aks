@@ -22,7 +22,7 @@ public class RefinementRecord : BaseEntity
 
     public double Count { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Weight { get; set; }
 
     public int? RefinementWorkerId { get; set; }
@@ -30,19 +30,19 @@ public class RefinementRecord : BaseEntity
     [ForeignKey("RefinementWorkerId")]
     public Worker? Worker { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal LostWeight { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal SpoilageWeight { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal ReturnWeight { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal DryWeight { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal IncreasedWeight { get; set; }
 
     public int? RefinementProcessId { get; set; }
@@ -58,7 +58,7 @@ public class RefinementRecord : BaseEntity
     // Remaining stock after this record for further downstream use
     public double RemainingCount { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemainingWeight { get; set; }
 
     [Column(TypeName = "decimal(18,2)")]

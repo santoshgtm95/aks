@@ -35,10 +35,10 @@ public class SemiExportPurchaseRecord : BaseEntity
     [Required]
     public DateTime ReceiveDateTime { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal AssignWeight { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal LostWeight { get; set; }
 
     [Required]
@@ -56,79 +56,79 @@ public class SemiExportPurchaseRecord : BaseEntity
     [Column(TypeName = "decimal(18,4)")]
     public decimal ExchangeRateRate { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Size6Weight { get; set; }
     [Column(TypeName = "decimal(18,4)")]
     public decimal Size6Price { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Size7Weight { get; set; }
     [Column(TypeName = "decimal(18,4)")]
     public decimal Size7Price { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Size8Weight { get; set; }
     [Column(TypeName = "decimal(18,4)")]
     public decimal Size8Price { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Size9Weight { get; set; }
     [Column(TypeName = "decimal(18,4)")]
     public decimal Size9Price { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Size10Weight { get; set; }
     [Column(TypeName = "decimal(18,4)")]
     public decimal Size10Price { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Size10BWeight { get; set; }
     [Column(TypeName = "decimal(18,4)")]
     public decimal Size10BPrice { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Size12Weight { get; set; }
     [Column(TypeName = "decimal(18,4)")]
     public decimal Size12Price { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Size14Weight { get; set; }
     [Column(TypeName = "decimal(18,4)")]
     public decimal Size14Price { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Size16Weight { get; set; }
     [Column(TypeName = "decimal(18,4)")]
     public decimal Size16Price { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Size18Weight { get; set; }
     [Column(TypeName = "decimal(18,4)")]
     public decimal Size18Price { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Size20Weight { get; set; }
     [Column(TypeName = "decimal(18,4)")]
     public decimal Size20Price { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Size22Weight { get; set; }
     [Column(TypeName = "decimal(18,4)")]
     public decimal Size22Price { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Size24Weight { get; set; }
     [Column(TypeName = "decimal(18,4)")]
     public decimal Size24Price { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Size26Weight { get; set; }
     [Column(TypeName = "decimal(18,4)")]
     public decimal Size26Price { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Size28Weight { get; set; }
     [Column(TypeName = "decimal(18,4)")]
     public decimal Size28Price { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal SizeBarWeight { get; set; }
     [Column(TypeName = "decimal(18,4)")]
     public decimal SizeBarPrice { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal ReturnWeight { get; set; }
     [Column(TypeName = "decimal(18,4)")]
     public decimal ReturnPrice { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal SpoilageWeight { get; set; }
     [Column(TypeName = "decimal(18,4)")]
     public decimal SpoilagePrice { get; set; }
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal LostSizeWeight { get; set; }
     [Column(TypeName = "decimal(18,4)")]
     public decimal LostSizePrice { get; set; }

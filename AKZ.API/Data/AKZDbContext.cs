@@ -60,6 +60,7 @@ public class AKZDbContext : DbContext
         var userId = _currentUserService.GetUserId();
         var now = DateTime.UtcNow.AddHours(6.5);
 
+        RoundWeightsAndCounts();
         var auditEntries = OnBeforeSaveChanges(username, userId);
 
         foreach (var entry in ChangeTracker.Entries<BaseEntity>())
@@ -95,6 +96,30 @@ public class AKZDbContext : DbContext
         var result = await base.SaveChangesAsync(cancellationToken);
         await OnAfterSaveChanges(auditEntries);
         return result;
+    }
+
+    // Weights (decimal(18,3) columns) and bundle counts are stored with 3 decimals.
+    // Round here because SqlClient would truncate, and counts are double columns with no scale.
+    private void RoundWeightsAndCounts()
+    {
+        ChangeTracker.DetectChanges();
+        foreach (var entry in ChangeTracker.Entries())
+        {
+            if (entry.State != EntityState.Added && entry.State != EntityState.Modified) continue;
+            foreach (var prop in entry.Properties)
+            {
+                if (prop.CurrentValue is decimal d && prop.Metadata.GetColumnType() == "decimal(18,3)")
+                {
+                    var r = Math.Round(d, 3, MidpointRounding.AwayFromZero);
+                    if (r != d) prop.CurrentValue = r;
+                }
+                else if (prop.CurrentValue is double c) // every double column is a bundle count
+                {
+                    var r = Math.Round(c, 3, MidpointRounding.AwayFromZero);
+                    if (r != c) prop.CurrentValue = r;
+                }
+            }
+        }
     }
 
     private List<AuditEntry> OnBeforeSaveChanges(string username, int? userId)

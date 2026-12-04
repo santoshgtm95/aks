@@ -184,7 +184,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("SelectedWeight")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("SellingPrice")
                         .HasColumnType("decimal(18,2)");
@@ -194,10 +194,10 @@ namespace AKZ.API.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("TotalExportWeightKg")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("TotalExportWeightViss")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<string>("UpdateBy")
                         .IsRequired()
@@ -283,52 +283,52 @@ namespace AKZ.API.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<decimal>("Weight10")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Weight10B")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Weight12")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Weight14")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Weight16")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Weight18")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Weight20")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Weight22")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Weight24")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Weight26")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Weight28")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Weight6")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Weight7")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Weight8")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Weight9")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("WeightBar")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.HasKey("Id");
 
@@ -374,7 +374,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("nvarchar(200)");
 
                     b.Property<decimal>("TotalSortedWeight")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<string>("UpdateBy")
                         .IsRequired()
@@ -645,7 +645,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("float");
 
                     b.Property<decimal>("ArtificialWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<double>("BlackCount")
                         .HasColumnType("float");
@@ -654,10 +654,10 @@ namespace AKZ.API.Migrations
                         .HasColumnType("float");
 
                     b.Property<decimal>("BlackExtraWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("BlackWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<double>("Count")
                         .HasColumnType("float");
@@ -682,22 +682,22 @@ namespace AKZ.API.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("Difference")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<double>("FluffCount")
                         .HasColumnType("float");
 
                     b.Property<decimal>("FluffWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("LossWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<double>("NaturalCount")
                         .HasColumnType("float");
 
                     b.Property<decimal>("NaturalWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<double>("NaturalWhiteCount")
                         .HasColumnType("float");
@@ -706,16 +706,16 @@ namespace AKZ.API.Migrations
                         .HasColumnType("float");
 
                     b.Property<decimal>("NaturalWhiteExtraWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("NaturalWhiteWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<double>("OffCutsCount")
                         .HasColumnType("float");
 
                     b.Property<decimal>("OffCutsWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<int>("ProductId")
                         .HasColumnType("int");
@@ -724,13 +724,13 @@ namespace AKZ.API.Migrations
                         .HasColumnType("float");
 
                     b.Property<decimal>("ReclaimedWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<double>("RedCount")
                         .HasColumnType("float");
 
                     b.Property<decimal>("RedWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<double>("RegularCount")
                         .HasColumnType("float");
@@ -739,16 +739,16 @@ namespace AKZ.API.Migrations
                         .HasColumnType("float");
 
                     b.Property<decimal>("RegularExtraWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("RegularWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<double>("RemArtificialCount")
                         .HasColumnType("float");
 
                     b.Property<decimal>("RemArtificialWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<double>("RemBlackCount")
                         .HasColumnType("float");
@@ -757,22 +757,22 @@ namespace AKZ.API.Migrations
                         .HasColumnType("float");
 
                     b.Property<decimal>("RemBlackExtraWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("RemBlackWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<double>("RemFluffCount")
                         .HasColumnType("float");
 
                     b.Property<decimal>("RemFluffWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<double>("RemNaturalCount")
                         .HasColumnType("float");
 
                     b.Property<decimal>("RemNaturalWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<double>("RemNaturalWhiteCount")
                         .HasColumnType("float");
@@ -781,28 +781,28 @@ namespace AKZ.API.Migrations
                         .HasColumnType("float");
 
                     b.Property<decimal>("RemNaturalWhiteExtraWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("RemNaturalWhiteWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<double>("RemOffCutsCount")
                         .HasColumnType("float");
 
                     b.Property<decimal>("RemOffCutsWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<double>("RemReclaimedCount")
                         .HasColumnType("float");
 
                     b.Property<decimal>("RemReclaimedWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<double>("RemRedCount")
                         .HasColumnType("float");
 
                     b.Property<decimal>("RemRedWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<double>("RemRegularCount")
                         .HasColumnType("float");
@@ -811,10 +811,10 @@ namespace AKZ.API.Migrations
                         .HasColumnType("float");
 
                     b.Property<decimal>("RemRegularExtraWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("RemRegularWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<double>("RemWhiteCount")
                         .HasColumnType("float");
@@ -823,25 +823,25 @@ namespace AKZ.API.Migrations
                         .HasColumnType("float");
 
                     b.Property<decimal>("RemWhiteExtraWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("RemWhiteWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<double>("RemainingCount")
                         .HasColumnType("float");
 
                     b.Property<decimal>("RemainingWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal?>("RemainingWeightKg")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("TotalWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("UnitWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<string>("UpdateBy")
                         .IsRequired()
@@ -860,10 +860,10 @@ namespace AKZ.API.Migrations
                         .HasColumnType("float");
 
                     b.Property<decimal>("WhiteExtraWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("WhiteWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("WorkerFees")
                         .HasColumnType("decimal(18,2)");
@@ -956,7 +956,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<decimal>("RemainingWeight")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<string>("Unit")
                         .IsRequired()
@@ -974,7 +974,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("Weight")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.HasKey("Id");
 
@@ -1027,13 +1027,13 @@ namespace AKZ.API.Migrations
                         .HasColumnType("float");
 
                     b.Property<decimal>("PurifyWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<double>("RemainingCountAfter")
                         .HasColumnType("float");
 
                     b.Property<decimal>("RemainingWeightAfter")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("SupervisorFees")
                         .HasColumnType("decimal(18,2)");
@@ -1167,7 +1167,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("float");
 
                     b.Property<decimal>("RemainingWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("SupervisorFees")
                         .HasColumnType("decimal(18,2)");
@@ -1180,7 +1180,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<decimal>("Weight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.HasKey("Id");
 
@@ -1293,7 +1293,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("float");
 
                     b.Property<decimal>("RemainingWeightAfter")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<string>("UpdateBy")
                         .IsRequired()
@@ -1303,7 +1303,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<decimal>("Weight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("WorkerFees")
                         .HasColumnType("decimal(18,2)");
@@ -1352,13 +1352,13 @@ namespace AKZ.API.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("DryWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("IncreasedWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("LostWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<int>("PurifiedRecordId")
                         .HasColumnType("int");
@@ -1376,13 +1376,13 @@ namespace AKZ.API.Migrations
                         .HasColumnType("float");
 
                     b.Property<decimal>("RemainingWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("ReturnWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("SpoilageWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<string>("UpdateBy")
                         .IsRequired()
@@ -1392,7 +1392,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<decimal>("Weight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("WorkerFees")
                         .HasColumnType("decimal(18,2)");
@@ -1494,10 +1494,10 @@ namespace AKZ.API.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("IncreasedWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("LostWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<int>("PurifiedRecordId")
                         .HasColumnType("int");
@@ -1512,13 +1512,13 @@ namespace AKZ.API.Migrations
                         .HasColumnType("float");
 
                     b.Property<decimal>("RemainingWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("ReturnWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("SpoilageWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<string>("UpdateBy")
                         .IsRequired()
@@ -1528,7 +1528,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<decimal>("Weight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("WorkerFees")
                         .HasColumnType("decimal(18,2)");
@@ -1695,7 +1695,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("nvarchar(100)");
 
                     b.Property<decimal>("PlusMinusWeight")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,2)");
@@ -1711,7 +1711,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("TotalRemaining")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<string>("Unit")
                         .IsRequired()
@@ -1726,7 +1726,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<decimal>("Weight")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.HasKey("Id");
 
@@ -1785,7 +1785,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<decimal>("TotalReceiveWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<string>("UpdateBy")
                         .IsRequired()
@@ -1811,7 +1811,7 @@ namespace AKZ.API.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<decimal>("AssignWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<string>("CreateBy")
                         .IsRequired()
@@ -1833,7 +1833,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("LostWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<int>("SemiExportPurchaseId")
                         .HasColumnType("int");
@@ -1871,7 +1871,7 @@ namespace AKZ.API.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<decimal>("AssignWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<string>("Color")
                         .IsRequired()
@@ -1917,10 +1917,10 @@ namespace AKZ.API.Migrations
                         .HasColumnType("decimal(18,4)");
 
                     b.Property<decimal>("LostSizeWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("LostWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<DateTime>("ReceiveDateTime")
                         .HasColumnType("datetime2");
@@ -1929,7 +1929,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("decimal(18,4)");
 
                     b.Property<decimal>("ReturnWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<int>("SemiExportPurchaseId")
                         .HasColumnType("int");
@@ -1941,103 +1941,103 @@ namespace AKZ.API.Migrations
                         .HasColumnType("decimal(18,4)");
 
                     b.Property<decimal>("Size10BWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size10Price")
                         .HasColumnType("decimal(18,4)");
 
                     b.Property<decimal>("Size10Weight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size12Price")
                         .HasColumnType("decimal(18,4)");
 
                     b.Property<decimal>("Size12Weight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size14Price")
                         .HasColumnType("decimal(18,4)");
 
                     b.Property<decimal>("Size14Weight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size16Price")
                         .HasColumnType("decimal(18,4)");
 
                     b.Property<decimal>("Size16Weight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size18Price")
                         .HasColumnType("decimal(18,4)");
 
                     b.Property<decimal>("Size18Weight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size20Price")
                         .HasColumnType("decimal(18,4)");
 
                     b.Property<decimal>("Size20Weight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size22Price")
                         .HasColumnType("decimal(18,4)");
 
                     b.Property<decimal>("Size22Weight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size24Price")
                         .HasColumnType("decimal(18,4)");
 
                     b.Property<decimal>("Size24Weight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size26Price")
                         .HasColumnType("decimal(18,4)");
 
                     b.Property<decimal>("Size26Weight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size28Price")
                         .HasColumnType("decimal(18,4)");
 
                     b.Property<decimal>("Size28Weight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size6Price")
                         .HasColumnType("decimal(18,4)");
 
                     b.Property<decimal>("Size6Weight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size7Price")
                         .HasColumnType("decimal(18,4)");
 
                     b.Property<decimal>("Size7Weight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size8Price")
                         .HasColumnType("decimal(18,4)");
 
                     b.Property<decimal>("Size8Weight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size9Price")
                         .HasColumnType("decimal(18,4)");
 
                     b.Property<decimal>("Size9Weight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("SizeBarPrice")
                         .HasColumnType("decimal(18,4)");
 
                     b.Property<decimal>("SizeBarWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("SpoilagePrice")
                         .HasColumnType("decimal(18,4)");
 
                     b.Property<decimal>("SpoilageWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<string>("UpdateBy")
                         .IsRequired()
@@ -2162,7 +2162,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("RemainingWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<string>("UpdateBy")
                         .IsRequired()
@@ -2172,7 +2172,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<decimal>("Weight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("WorkerFees")
                         .HasColumnType("decimal(18,2)");
@@ -2217,7 +2217,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("LostWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<string>("Note")
                         .HasMaxLength(500)
@@ -2281,70 +2281,70 @@ namespace AKZ.API.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("ReturnSize")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("ReturnWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<int?>("SingleDoubleDrawnProcessId")
                         .HasColumnType("int");
 
                     b.Property<decimal>("SingleDoubleLostWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size10")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size10B")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size12")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size14")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size16")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size18")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size20")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size22")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size24")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size26")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size28")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size6")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size7")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size8")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("Size9")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("SizeBar")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("SpoilageSize")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("SpoilageWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<string>("UpdateBy")
                         .IsRequired()
@@ -2625,7 +2625,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("RemainingWeightAfter")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<string>("UpdateBy")
                         .IsRequired()
@@ -2638,7 +2638,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("Weight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("WorkerFees")
                         .HasColumnType("decimal(18,2)");
@@ -2680,13 +2680,13 @@ namespace AKZ.API.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("LostWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<int>("ProductId")
                         .HasColumnType("int");
 
                     b.Property<decimal>("RemainingWeight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<string>("UpdateBy")
                         .IsRequired()
@@ -2702,7 +2702,7 @@ namespace AKZ.API.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("Weight")
-                        .HasColumnType("decimal(18,4)");
+                        .HasColumnType("decimal(18,3)");
 
                     b.Property<decimal>("WorkerFees")
                         .HasColumnType("decimal(18,2)");

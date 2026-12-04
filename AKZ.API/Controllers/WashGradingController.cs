@@ -210,7 +210,7 @@ public class WashGradingController : ControllerBase
         // Convert viss to KG if product unit is KG
         string productUnit = (product.Unit ?? "").ToLower().Trim();
         bool isProductKg = productUnit.Contains("kg") || productUnit.Contains("kilogram");
-        decimal weightInProductUnit = isProductKg ? dto.Weight * 1.633m : dto.Weight;
+        decimal weightInProductUnit = isProductKg ? Math.Round(dto.Weight * 1.633m, 3) : dto.Weight;
 
         if (Math.Round(weightInProductUnit, 3) > product.RemainingWeight)
             return BadRequest(new { message = $"လက်ကျန် မလုံလောက်ပါ (ကျန်: {product.RemainingWeight})" });
@@ -286,7 +286,7 @@ public class WashGradingController : ControllerBase
             {
                 string productUnit = (product.Unit ?? "").ToLower().Trim();
                 bool isProductKg = productUnit.Contains("kg") || productUnit.Contains("kilogram");
-                decimal diffInProductUnit = isProductKg ? diff * 1.633m : diff;
+                decimal diffInProductUnit = isProductKg ? Math.Round(diff * 1.633m, 3) : diff;
 
                 product.RemainingWeight += diffInProductUnit;
                 if (Math.Abs(product.RemainingWeight) < 0.0001m)
@@ -318,7 +318,7 @@ public class WashGradingController : ControllerBase
         {
             string productUnit = (product.Unit ?? "").ToLower().Trim();
             bool isProductKg = productUnit.Contains("kg") || productUnit.Contains("kilogram");
-            decimal weightInProductUnit = isProductKg ? process.Weight * 1.633m : process.Weight;
+            decimal weightInProductUnit = isProductKg ? Math.Round(process.Weight * 1.633m, 3) : process.Weight;
 
             // Also account for completed records that might have already reconciled
             decimal totalConsumed = process.WashGradingRecords
@@ -328,7 +328,7 @@ public class WashGradingController : ControllerBase
 
             if (remainingUnconsumed > 0)
             {
-                decimal unconsumedInProductUnit = isProductKg ? remainingUnconsumed * 1.633m : remainingUnconsumed;
+                decimal unconsumedInProductUnit = isProductKg ? Math.Round(remainingUnconsumed * 1.633m, 3) : remainingUnconsumed;
                 product.RemainingWeight += unconsumedInProductUnit;
             }
         }
@@ -385,7 +385,7 @@ public class WashGradingController : ControllerBase
         {
             string productUnit = (record.Product.Unit ?? "").ToLower().Trim();
             bool isProductKg = productUnit.Contains("kg") || productUnit.Contains("kilogram");
-            decimal diffInProductUnit = isProductKg ? diff * 1.633m : diff;
+            decimal diffInProductUnit = isProductKg ? Math.Round(diff * 1.633m, 3) : diff;
 
             record.Product.RemainingWeight += diffInProductUnit;
             if (Math.Abs(record.Product.RemainingWeight) < 0.0001m)
@@ -430,7 +430,7 @@ public class WashGradingController : ControllerBase
                 {
                     string productUnit = (record.Product.Unit ?? "").ToLower().Trim();
                     bool isProductKg = productUnit.Contains("kg") || productUnit.Contains("kilogram");
-                    decimal diffInProductUnit = isProductKg ? diff * 1.633m : diff;
+                    decimal diffInProductUnit = isProductKg ? Math.Round(diff * 1.633m, 3) : diff;
 
                     record.Product.RemainingWeight -= diffInProductUnit;
                     if (Math.Abs(record.Product.RemainingWeight) < 0.0001m)
@@ -444,7 +444,7 @@ public class WashGradingController : ControllerBase
                 // Skipped record: return the entire weight back to the product remaining weight
                 string productUnit = (record.Product.Unit ?? "").ToLower().Trim();
                 bool isProductKg = productUnit.Contains("kg") || productUnit.Contains("kilogram");
-                decimal weightInProductUnit = isProductKg ? record.Weight * 1.633m : record.Weight;
+                decimal weightInProductUnit = isProductKg ? Math.Round(record.Weight * 1.633m, 3) : record.Weight;
 
                 record.Product.RemainingWeight += weightInProductUnit;
                 if (Math.Abs(record.Product.RemainingWeight) < 0.0001m)
@@ -473,7 +473,7 @@ public class WashGradingController : ControllerBase
         // Convert viss to KG if product unit is KG
         string productUnit = (product.Unit ?? "").ToLower().Trim();
         bool isProductKg = productUnit.Contains("kg") || productUnit.Contains("kilogram");
-        decimal weightInProductUnit = isProductKg ? dto.Weight * 1.633m : dto.Weight;
+        decimal weightInProductUnit = isProductKg ? Math.Round(dto.Weight * 1.633m, 3) : dto.Weight;
 
         if (weightInProductUnit > product.RemainingWeight)
             return BadRequest(new { message = $"လက်ကျန် မလုံလောက်ပါ (ကျန်: {product.RemainingWeight})" });

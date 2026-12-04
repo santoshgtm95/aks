@@ -22,13 +22,13 @@ public class Export : BaseEntity
     [Required]
     public string SelectedColors { get; set; } = string.Empty;
 
-    [Column(TypeName = "decimal(18,2)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal SelectedWeight { get; set; }
 
-    [Column(TypeName = "decimal(18,2)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal TotalExportWeightViss { get; set; }
 
-    [Column(TypeName = "decimal(18,2)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal TotalExportWeightKg { get; set; }
 
     [Column(TypeName = "decimal(18,2)")]

@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AKZ.API.Models;
@@ -26,11 +26,11 @@ public class Sale : BaseEntity
     public string Unit { get; set; } = string.Empty; // kg or viss
 
     [Required]
-    [Column(TypeName = "decimal(18,2)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Weight { get; set; }
 
     // Plus/Minus weight for adjustment
-    [Column(TypeName = "decimal(18,2)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal PlusMinusWeight { get; set; } = 0;
 
     [Required]
@@ -54,7 +54,7 @@ public class Sale : BaseEntity
     [ForeignKey("SellerId")]
     public User Seller { get; set; } = null!;
 
-    [Column(TypeName = "decimal(18,2)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal TotalRemaining { get; set; }
 
     [MaxLength(50)]

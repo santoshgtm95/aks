@@ -535,21 +535,21 @@ const Refinement: React.FC = () => {
                         <span className="rf-stat-value">
                           {avail.remainingCount % 1 === 0
                             ? avail.remainingCount
-                            : avail.remainingCount.toFixed(4)}{" "}
+                            : avail.remainingCount.toFixed(3)}{" "}
                           <span className="rf-stat-unit">bundles</span>
                         </span>
                       </div>
                       <div className="rf-stat rf-stat-right">
                         <span className="rf-stat-label">Weight</span>
                         <span className="rf-stat-value rf-stat-blue">
-                          {avail.remainingWeight.toFixed(4)}{" "}
+                          {avail.remainingWeight.toFixed(3)}{" "}
                           <span className="rf-stat-unit">viss</span>
                         </span>
                       </div>
                       <div className="rf-stat rf-stat-right">
                         <span className="rf-stat-label">Unit Wt</span>
                         <span className="rf-stat-value rf-stat-purple">
-                          {avail.unitWeight.toFixed(4)}
+                          {avail.unitWeight.toFixed(3)}
                         </span>
                       </div>
                     </div>

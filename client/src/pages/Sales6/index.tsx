@@ -1303,8 +1303,8 @@ const Sales6: React.FC = () => {
                                   </span>
                                 </div>
                                 <span className="color-badge weight-badge">
-                                  {color.totalWeight.toFixed(4)} viss /{" "}
-                                  {(color.totalWeight * 1.633).toFixed(4)} kg
+                                  {color.totalWeight.toFixed(3)} viss /{" "}
+                                  {(color.totalWeight * 1.633).toFixed(3)} kg
                                 </span>
                               </div>
 
@@ -1354,7 +1354,7 @@ const Sales6: React.FC = () => {
                                             <span className="size-val">
                                               {(
                                                 sizeData.weight * 1.633
-                                              ).toFixed(4)}{" "}
+                                              ).toFixed(3)}{" "}
                                               kg
                                             </span>
                                             <span

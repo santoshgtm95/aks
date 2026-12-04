@@ -17,13 +17,13 @@ public class WashGradingRecord : BaseEntity
     [ForeignKey("ProductId")]
     public Product Product { get; set; } = null!;
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal Weight { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal LostWeight { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal RemainingWeight { get; set; }
 
     public int? WashGradingWorkerId { get; set; }

@@ -177,7 +177,7 @@ Raw Material (Inventory)
 ### Key Domain Terms
 | Term | Meaning |
 |------|---------|
-| **Viss** | Myanmar weight unit. 1 viss = 1.63293 kg |
+| **Viss** | Myanmar weight unit. 1 viss = 1.633 kg (results rounded to 3 decimals) |
 | **Marker** | Batch identifier for a product (e.g., "A003") |
 | **Category/Color** | Hair color classification (Red, White, Natural, etc.) |
 | **Place** | Physical location where purification happens |
@@ -189,7 +189,7 @@ Raw Material (Inventory)
 
 ### Units & Conversions
 - Products can be registered in **Kg** or **Viss**
-- Sales support both units; conversion: `weight_in_viss × 1.63293 = weight_in_kg`
+- Sales support both units; conversion: `weight_in_viss × 1.633 = weight_in_kg`
 - Internal weight tracking is typically in viss for processing stages
 - Sale price supports MMK/USD/CNY/INR with exchange rate linkage
 
@@ -385,7 +385,7 @@ CORS is configured to allow `https://kingpanthera.com`, `https://www.kingpanther
 1. **Always run `cd client && npm run build`** after frontend changes — it type-checks AND builds
 2. **Modals must use `createPortal`** to `document.body` with `z-index: 99999` or they'll be clipped by the sidebar
 3. **Sidebar is `position: fixed`** with `z-index: 1000` — main content uses `margin-left: 264px`
-4. **Weight conversions:** 1 viss = 1.63293 kg (hardcoded in frontend)
+4. **Weight conversions:** 1 viss = 1.633 kg; weights and bundle counts are stored with 3 decimals (rounded in `AKZDbContext.SaveChangesAsync`)
 5. **Exchange rates** are stored records (not live-fetched); sales/exports link to a specific rate by ID
 6. **ProcessingRecord** has 14 color categories × (weight + count + remaining) = very wide entity
 7. **SingleDoubleDrawnRecord** has 16 size fields × (weight + price) = another wide entity

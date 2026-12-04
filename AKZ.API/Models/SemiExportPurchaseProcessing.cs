@@ -21,10 +21,10 @@ public class SemiExportPurchaseProcessing : BaseEntity
     [ForeignKey("WorkerId")]
     public Worker? Worker { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal AssignWeight { get; set; }
 
-    [Column(TypeName = "decimal(18,4)")]
+    [Column(TypeName = "decimal(18,3)")]
     public decimal LostWeight { get; set; }
 
     [Required]

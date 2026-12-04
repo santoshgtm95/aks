@@ -25,8 +25,8 @@ import "./index.css";
 
 // Conversion: 1 viss = 1.633 kg
 const VISS_TO_KG = 1.633;
-const toKg = (viss: number) => parseFloat((viss * VISS_TO_KG).toFixed(4));
-const toViss = (kg: number) => parseFloat((kg / VISS_TO_KG).toFixed(4));
+const toKg = (viss: number) => parseFloat((viss * VISS_TO_KG).toFixed(3));
+const toViss = (kg: number) => parseFloat((kg / VISS_TO_KG).toFixed(3));
 const getBothUnits = (weight: number, storedUnit: string) => {
   const isViss = (storedUnit || "").toLowerCase().trim() === "viss";
   if (isViss) {
