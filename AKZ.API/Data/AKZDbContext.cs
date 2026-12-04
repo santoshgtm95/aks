@@ -280,6 +280,10 @@ public class AKZDbContext : DbContext
             .HasIndex(p => p.Name)
             .IsUnique();
 
+        // Audit log page sorts the whole (ever-growing) table by CreateDate
+        modelBuilder.Entity<AuditLog>()
+            .HasIndex(a => a.CreateDate);
+
         // Configure relationships
         modelBuilder.Entity<User>()
             .HasOne(u => u.Role)

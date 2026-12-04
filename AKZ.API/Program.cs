@@ -14,6 +14,16 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddHttpContextAccessor();
 
+// JSON payloads here are large and repetitive (wide rows); gzip cuts transfer size ~85-90%.
+// Gzip only: Brotli at "Fastest" compressed these payloads worse and slower in measurements.
+// Only JSON/text MIME types are compressed by default, so Excel downloads are untouched.
+builder.Services.AddResponseCompression(options =>
+{
+    options.EnableForHttps = true;
+    options.Providers.Add<Microsoft.AspNetCore.ResponseCompression.GzipCompressionProvider>();
+});
+builder.Services.Configure<Microsoft.AspNetCore.ResponseCompression.GzipCompressionProviderOptions>(o => o.Level = System.IO.Compression.CompressionLevel.Fastest);
+
 // Add DbContext
 builder.Services.AddDbContext<AKZDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -61,7 +71,7 @@ builder.Services.AddCors(options =>
         policy.WithOrigins(allowedOrigins)
               .AllowAnyMethod()
               .AllowAnyHeader()
-              .WithExposedHeaders("Content-Disposition");
+              .WithExposedHeaders("Content-Disposition", "X-Data-Versions");
     });
 });
 
@@ -105,6 +115,8 @@ app.UseForwardedHeaders(new ForwardedHeadersOptions
 {
     ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
 });
+
+app.UseResponseCompression();
 
 app.UseHttpsRedirection();
 

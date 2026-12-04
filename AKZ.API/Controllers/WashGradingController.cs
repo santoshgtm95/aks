@@ -153,7 +153,14 @@ public class WashGradingController : ControllerBase
             .Where(r => r.DeleteFlg == 0)
             .Where(r => warehouseId == null || r.Product.WarehouseId == warehouseId)
             .OrderByDescending(r => r.Date)
+            .AsNoTracking()
             .ToListAsync();
+
+        // One query instead of one per record
+        var usedIds = (await _context.ProcessingRecords
+            .Where(pr => pr.WashGradingRecordId != null && pr.DeleteFlg == 0)
+            .Select(pr => pr.WashGradingRecordId!.Value)
+            .ToListAsync()).ToHashSet();
 
         var result = new List<WashGradingRecordDto>();
 
@@ -183,8 +190,7 @@ public class WashGradingController : ControllerBase
                 WorkerFees = r.WorkerFees,
                 RemainingWeight = r.RemainingWeight,
                 Unit = r.Product.Unit ?? "viss",
-                IsUsedInMessLabour = await _context.ProcessingRecords
-                    .AnyAsync(pr => pr.WashGradingRecordId == r.Id && pr.DeleteFlg == 0)
+                IsUsedInMessLabour = usedIds.Contains(r.Id)
             });
         }
 

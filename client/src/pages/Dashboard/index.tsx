@@ -8,9 +8,6 @@ import {
   purificationAPI,
   refinementAPI,
   singleDoubleDrawnAPI,
-  exportAPI,
-  semiExportPurchaseAPI,
-  semiExportAPI,
 } from "../../services/api";
 import type { DashboardStats, MarkerSortingStats } from "../../types";
 import Modal from "../../components/Modal";
@@ -267,37 +264,11 @@ const Dashboard: React.FC = () => {
   const [detailsData, setDetailsData] = useState<any | null>(null);
   const [detailsTab, setDetailsTab] = useState("inventory");
 
-  // Extra data
-  const [exports, setExports] = useState<any[]>([]);
-  const [semiExportPurchases, setSemiExportPurchases] = useState<any[]>([]);
-  const [semiExports, setSemiExports] = useState<any[]>([]);
-  const [allProducts, setAllProducts] = useState<any[]>([]);
-  const [allSales, setAllSales] = useState<any[]>([]);
-
+  // All KPI totals come pre-computed from /dashboard/stats (no full-list downloads)
   const loadAll = useCallback(async () => {
     setRefreshing(true);
     try {
-      const [
-        statsData,
-        exportsData,
-        semiExportPurchasesData,
-        semiExportsData,
-        productsData,
-        salesData,
-      ] = await Promise.all([
-        dashboardAPI.getStats(),
-        exportAPI.getAll().catch(() => []),
-        semiExportPurchaseAPI.getAll().catch(() => []),
-        semiExportAPI.getAll().catch(() => []),
-        productsAPI.getAll(true).catch(() => []),
-        salesAPI.getAll().catch(() => []),
-      ]);
-      setStats(statsData);
-      setExports(exportsData);
-      setSemiExportPurchases(semiExportPurchasesData);
-      setSemiExports(semiExportsData);
-      setAllProducts(productsData);
-      setAllSales(salesData);
+      setStats(await dashboardAPI.getStats());
     } catch (error) {
       console.error("Failed to load dashboard:", error);
     } finally {
@@ -358,47 +329,37 @@ const Dashboard: React.FC = () => {
 
   // Inventory KPIs
   const inventoryMetrics = useMemo(() => {
-    const active = allProducts.filter((p) => p.isActive && p.remainingWeight > 0);
-    const totalRemainingKg = active.reduce((a, p) => a + (p.remainingWeight || 0), 0);
-    const totalOriginalKg = allProducts
-      .filter((p) => p.isActive)
-      .reduce((a, p) => a + (p.weight || 0), 0);
+    const totalRemainingKg = stats?.inventoryRemainingWeight ?? 0;
+    const totalOriginalKg = stats?.inventoryOriginalWeight ?? 0;
     const usedPct = totalOriginalKg > 0 ? ((totalOriginalKg - totalRemainingKg) / totalOriginalKg) * 100 : 0;
-    return { active: active.length, totalRemainingKg, totalOriginalKg, usedPct };
-  }, [allProducts]);
+    return { active: stats?.inventoryActiveProducts ?? 0, totalRemainingKg, totalOriginalKg, usedPct };
+  }, [stats]);
 
   // Sales aggregates
-  const salesMetrics = useMemo(() => {
-    const totalAmt = allSales.reduce((a, s) => a + (s.weight || 0) * (s.price || 0), 0);
-    const totalWt = allSales.reduce((a, s) => a + (s.weight || 0), 0);
-    return { count: allSales.length, totalAmt, totalWt };
-  }, [allSales]);
+  const salesMetrics = useMemo(
+    () => ({ count: stats?.salesCount ?? 0, totalAmt: stats?.salesAmount ?? 0 }),
+    [stats]
+  );
 
   // Export aggregates
-  const exportMetrics = useMemo(() => {
-    const totalAmt = exports.reduce((a, e) => a + (e.grandTotalMMK || 0), 0);
-    const totalWt = exports.reduce((a, e) => a + (e.totalExportWeightViss || 0), 0);
-    const totalCNY = exports.reduce((a, e) => a + (e.productAmountCNY || 0), 0);
-    return { count: exports.length, totalAmt, totalWt, totalCNY };
-  }, [exports]);
+  const exportMetrics = useMemo(
+    () => ({
+      count: stats?.exportCount ?? 0,
+      totalAmt: stats?.exportGrandTotalMMK ?? 0,
+      totalWt: stats?.exportWeightViss ?? 0,
+      totalCNY: stats?.exportProductAmountCNY ?? 0,
+    }),
+    [stats]
+  );
+  const recentExports = stats?.recentExports ?? [];
 
   // Semi-Export Purchase aggregates
   const semiPurchaseMetrics = useMemo(() => {
-    const totalWt = semiExportPurchases.reduce((a, s) => a + (s.totalReceiveWeight || 0), 0);
     const byColor: Record<string, number> = {};
-    semiExportPurchases.forEach((s) => {
-      const c = s.color || "Unknown";
-      byColor[c] = (byColor[c] || 0) + (s.totalReceiveWeight || 0);
-    });
-    return { count: semiExportPurchases.length, totalWt, byColor };
-  }, [semiExportPurchases]);
-
-  // Semi-Export aggregates
-  const _semiExportMetrics = useMemo(() => {
-    const totalWt = semiExports.reduce((a, s) => a + (s.totalWeight || 0), 0);
-    return { count: semiExports.length, totalWt };
-  }, [semiExports]);
-  void _semiExportMetrics;
+    (stats?.semiPurchaseWeightByColor ?? []).forEach((c) => (byColor[c.label] = c.value));
+    return { count: stats?.semiPurchaseCount ?? 0, totalWt: stats?.semiPurchaseWeight ?? 0, byColor };
+  }, [stats]);
+  const recentSemiPurchases = stats?.recentSemiPurchases ?? [];
 
   /* ─── Bar chart data ─── */
 
@@ -419,21 +380,16 @@ const Dashboard: React.FC = () => {
 
   // Export by ledger bar data
   const exportBarData = useMemo(() => {
-    const byLedger: Record<string, number> = {};
-    exports.forEach((e) => {
-      const key = e.ledgerName || "Unknown";
-      byLedger[key] = (byLedger[key] || 0) + (e.totalExportWeightViss || 0);
-    });
     const PALETTE = ["#10b981","#0ea5e9","#6366f1","#f59e0b","#ec4899","#8b5cf6"];
-    return Object.entries(byLedger)
-      .sort(([, a], [, b]) => b - a)
+    return [...(stats?.exportWeightByLedger ?? [])]
+      .sort((a, b) => b.value - a.value)
       .slice(0, 7)
-      .map(([label, value], i) => ({
+      .map(({ label, value }, i) => ({
         label,
         value: parseFloat(value.toFixed(2)),
         color: PALETTE[i % PALETTE.length],
       }));
-  }, [exports]);
+  }, [stats]);
 
   // Semi-export purchase by color bar data
   const semiPurchaseBarData = useMemo(() => {
@@ -761,7 +717,7 @@ const Dashboard: React.FC = () => {
         <SectionCard
           icon={<Globe size={20} />}
           title="Export Weight by Ledger"
-          badge={`${exports.length} records`}
+          badge={`${exportMetrics.count} records`}
           accent="#f59e0b"
         >
           {exportBarData.length > 0 ? (
@@ -785,7 +741,7 @@ const Dashboard: React.FC = () => {
         <SectionCard
           icon={<Truck size={20} />}
           title="Semi-Export Purchase — By Color"
-          badge={`${semiExportPurchases.length} records`}
+          badge={`${semiPurchaseMetrics.count} records`}
           accent="#8b5cf6"
         >
           {semiPurchaseBarData.length > 0 ? (
@@ -917,7 +873,7 @@ const Dashboard: React.FC = () => {
                 </tr>
               </thead>
               <tbody>
-                {exports.slice(0, 8).map((e: any) => (
+                {recentExports.map((e: any) => (
                   <tr key={e.id}>
                     <td>{new Date(e.date).toLocaleDateString()}</td>
                     <td>{e.ledgerName || "—"}</td>
@@ -927,7 +883,7 @@ const Dashboard: React.FC = () => {
                     </td>
                   </tr>
                 ))}
-                {exports.length === 0 && (
+                {recentExports.length === 0 && (
                   <tr>
                     <td colSpan={4} className="empty-row">No export records found.</td>
                   </tr>
@@ -965,7 +921,7 @@ const Dashboard: React.FC = () => {
                 </tr>
               </thead>
               <tbody>
-                {semiExportPurchases.slice(0, 8).map((s: any) => (
+                {recentSemiPurchases.map((s: any) => (
                   <tr key={s.id}>
                     <td>{new Date(s.receiveDateTime || s.createdAt).toLocaleDateString()}</td>
                     <td>{s.customerName || "—"}</td>
@@ -977,7 +933,7 @@ const Dashboard: React.FC = () => {
                     </td>
                   </tr>
                 ))}
-                {semiExportPurchases.length === 0 && (
+                {recentSemiPurchases.length === 0 && (
                   <tr>
                     <td colSpan={4} className="empty-row">No semi-export purchase records found.</td>
                   </tr>

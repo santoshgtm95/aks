@@ -22,62 +22,62 @@ public class UsersController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<List<UserDto>>> GetUsers()
     {
-        var users = await _context.Users
-            .Include(u => u.Role)
-                .ThenInclude(r => r.RolePermissions)
-                .ThenInclude(rp => rp.Permission)
-            .Include(u => u.Warehouse)
-            .Where(u => u.IsActive)
-            .Select(u => new UserDto
+        return Ok(await ToUserDtosAsync(_context.Users.Where(u => u.IsActive)));
+    }
+
+    // Flat queries + in-memory merge. The previous single query used a correlated
+    // conditional subquery per user that SQL Server executed very slowly (~350ms for 9 users).
+    // Rule kept: if a user has any UserPermission rows, use the granted ones; otherwise the role's.
+    private async Task<List<UserDto>> ToUserDtosAsync(IQueryable<User> query)
+    {
+        var rows = await query.AsNoTracking()
+            .Select(u => new
             {
-                Id = u.Id,
-                Username = u.Username,
-                FullName = u.FullName,
-                Email = u.Email,
-                PhoneNumber = u.PhoneNumber,
-                RoleName = u.Role.Name,
-                WarehouseId = u.WarehouseId,
-                WarehouseName = u.Warehouse != null ? u.Warehouse.Name : null,
-                Permissions = _context.UserPermissions.Any(up => up.UserId == u.Id)
-                    ? _context.UserPermissions
-                        .Where(up => up.UserId == u.Id && up.IsGranted)
-                        .Select(up => up.Permission.Name)
-                        .ToList()
-                    : u.Role.RolePermissions.Select(rp => rp.Permission.Name).ToList()
+                u.RoleId,
+                Dto = new UserDto
+                {
+                    Id = u.Id,
+                    Username = u.Username,
+                    FullName = u.FullName,
+                    Email = u.Email,
+                    PhoneNumber = u.PhoneNumber,
+                    RoleName = u.Role.Name,
+                    WarehouseId = u.WarehouseId,
+                    WarehouseName = u.Warehouse != null ? u.Warehouse.Name : null
+                }
             })
             .ToListAsync();
 
-        return Ok(users);
+        var userIds = rows.Select(r => r.Dto.Id).ToList();
+        var roleIds = rows.Select(r => r.RoleId).Distinct().ToList();
+
+        var userPerms = (await _context.UserPermissions.AsNoTracking()
+                .Where(up => userIds.Contains(up.UserId))
+                .Select(up => new { up.UserId, up.IsGranted, up.Permission.Name })
+                .ToListAsync())
+            .ToLookup(up => up.UserId);
+
+        var rolePerms = (await _context.RolePermissions.AsNoTracking()
+                .Where(rp => roleIds.Contains(rp.RoleId))
+                .Select(rp => new { rp.RoleId, rp.Permission.Name })
+                .ToListAsync())
+            .ToLookup(rp => rp.RoleId);
+
+        foreach (var r in rows)
+        {
+            var own = userPerms[r.Dto.Id];
+            r.Dto.Permissions = own.Any()
+                ? own.Where(up => up.IsGranted).Select(up => up.Name).ToList()
+                : rolePerms[r.RoleId].Select(rp => rp.Name).ToList();
+        }
+
+        return rows.Select(r => r.Dto).ToList();
     }
 
     [HttpGet("{id}")]
     public async Task<ActionResult<UserDto>> GetUser(int id)
     {
-        var user = await _context.Users
-            .Include(u => u.Role)
-                .ThenInclude(r => r.RolePermissions)
-                .ThenInclude(rp => rp.Permission)
-            .Include(u => u.Warehouse)
-            .Where(u => u.Id == id)
-            .Select(u => new UserDto
-            {
-                Id = u.Id,
-                Username = u.Username,
-                FullName = u.FullName,
-                Email = u.Email,
-                PhoneNumber = u.PhoneNumber,
-                RoleName = u.Role.Name,
-                WarehouseId = u.WarehouseId,
-                WarehouseName = u.Warehouse != null ? u.Warehouse.Name : null,
-                Permissions = _context.UserPermissions.Any(up => up.UserId == u.Id)
-                    ? _context.UserPermissions
-                        .Where(up => up.UserId == u.Id && up.IsGranted)
-                        .Select(up => up.Permission.Name)
-                        .ToList()
-                    : u.Role.RolePermissions.Select(rp => rp.Permission.Name).ToList()
-
-            })
-            .FirstOrDefaultAsync();
+        var user = (await ToUserDtosAsync(_context.Users.Where(u => u.Id == id))).FirstOrDefault();
 
         if (user == null)
         {

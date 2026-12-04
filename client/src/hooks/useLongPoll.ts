@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { pollAPI } from "../services/api";
+import { pollAPI, ownChanges } from "../services/api";
 
 /**
  * Custom hook to subscribe to live updates from the backend using long polling.
@@ -17,6 +17,43 @@ export function useLongPoll(onDataChanged: () => void, enabled = true) {
     let lastVersion = 0;
     let abortController: AbortController | null = null;
     let timeoutId: number | null = null;
+    let refreshTimer: number | null = null;
+    let pendingWhileHidden = false;
+    // Versions seen since the last refresh; unknownChange = a jump we can't itemise (e.g. server restart)
+    let pendingVersions: number[] = [];
+    let unknownChange = false;
+
+    // Hidden tabs defer the refresh until visible again, and bursts of changes are
+    // coalesced, so one save doesn't make every open tab re-fetch everything at once.
+    const requestRefresh = () => {
+      if (document.hidden) {
+        pendingWhileHidden = true;
+        return;
+      }
+      if (refreshTimer) window.clearTimeout(refreshTimer);
+      refreshTimer = window.setTimeout(() => {
+        refreshTimer = null;
+        if (!isMounted) return;
+        // Our own save's response may still be on its way; wait so we know whether the change was ours
+        if (ownChanges.inFlight > 0) {
+          requestRefresh();
+          return;
+        }
+        // Changes made only by this tab's own saves: the page already reloaded after saving
+        const foreign = unknownChange || pendingVersions.some((v) => !ownChanges.versions.has(v));
+        pendingVersions = [];
+        unknownChange = false;
+        if (foreign) onDataChangedRef.current();
+      }, 300);
+    };
+
+    const onVisibilityChange = () => {
+      if (!document.hidden && pendingWhileHidden) {
+        pendingWhileHidden = false;
+        requestRefresh();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     const poll = async () => {
       if (!isMounted) return;
@@ -44,11 +81,17 @@ export function useLongPoll(onDataChanged: () => void, enabled = true) {
 
         if (!isMounted) return;
 
-        lastVersion = result.version;
-
         if (result.changed) {
-          onDataChangedRef.current();
+          const gap = result.version - lastVersion;
+          if (gap > 0 && gap <= 1000) {
+            for (let v = lastVersion + 1; v <= result.version; v++) pendingVersions.push(v);
+          } else {
+            unknownChange = true;
+          }
+          requestRefresh();
         }
+
+        lastVersion = result.version;
 
         // Poll again immediately
         poll();
@@ -77,6 +120,10 @@ export function useLongPoll(onDataChanged: () => void, enabled = true) {
 
     return () => {
       isMounted = false;
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      if (refreshTimer) {
+        window.clearTimeout(refreshTimer);
+      }
       if (abortController) {
         abortController.abort();
       }

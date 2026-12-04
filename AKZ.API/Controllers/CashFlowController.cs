@@ -62,6 +62,8 @@ public class CashFlowController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<IEnumerable<WorkerCashFlowDto>>> GetCashFlow([FromQuery] int? placeId = null, [FromQuery] DateTime? fromDate = null, [FromQuery] DateTime? toDate = null)
     {
+        // Read-only: every navigation used below is explicitly Included, so skip change tracking
+        _context.ChangeTracker.QueryTrackingBehavior = QueryTrackingBehavior.NoTracking;
         var cashFlows = new Dictionary<string, WorkerCashFlowDto>();
         var workerPlaces = new Dictionary<string, HashSet<string>>();
 

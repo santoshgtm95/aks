@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios, { type AxiosResponse } from "axios";
 import type {
   LoginRequest,
   LoginResponse,
@@ -76,19 +76,36 @@ const api = axios.create({
   },
 });
 
+// Data versions produced by this tab's own saves (server sends X-Data-Versions on mutations).
+// useLongPoll skips a refresh when every change it sees came from here: the page already reloaded.
+export const ownChanges = { versions: new Set<number>(), inFlight: 0 };
+const isMutation = (method?: string) => !!method && method.toLowerCase() !== "get";
+const recordOwnChange = (response: AxiosResponse) => {
+  if (!isMutation(response.config.method)) return;
+  ownChanges.inFlight = Math.max(0, ownChanges.inFlight - 1);
+  const header = response.headers?.["x-data-versions"];
+  if (header) String(header).split(",").forEach((v) => ownChanges.versions.add(Number(v)));
+};
+
 // Add token to requests
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
+  if (isMutation(config.method)) ownChanges.inFlight++;
   return config;
 });
 
 // Handle unauthorized responses
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    recordOwnChange(response);
+    return response;
+  },
   (error) => {
+    // Failed saves don't record versions: pages usually don't reload on error, so let the poll refresh.
+    if (isMutation(error.config?.method)) ownChanges.inFlight = Math.max(0, ownChanges.inFlight - 1);
     if (error.response?.status === 401) {
       localStorage.removeItem("token");
       localStorage.removeItem("user");

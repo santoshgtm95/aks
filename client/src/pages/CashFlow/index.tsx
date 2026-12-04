@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { cashFlowAPI, placesAPI } from "../../services/api";
 import {
   DollarSign,
@@ -57,8 +57,12 @@ const CashFlow: React.FC = () => {
   const [breakdownLoading, setBreakdownLoading] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
 
+  // Filters of the last fetch, so background/post-payment reloads keep them
+  const appliedFilters = useRef<[number?, string?, string?]>([]);
+
   const fetchData = useCallback(
     async (placeId?: number, from?: string, to?: string) => {
+      appliedFilters.current = [placeId, from, to];
       try {
         setLoading(true);
         const result = await cashFlowAPI.getAll(
@@ -76,7 +80,9 @@ const CashFlow: React.FC = () => {
     [],
   );
 
-  useLongPoll(fetchData);
+  const reload = useCallback(() => fetchData(...appliedFilters.current), [fetchData]);
+
+  useLongPoll(reload);
 
   useEffect(() => {
     const loadInitialData = async () => {
@@ -161,7 +167,7 @@ const CashFlow: React.FC = () => {
         note: paymentNote,
       });
       setIsModalOpen(false);
-      await fetchData(); // Refresh data
+      await reload(); // Refresh data, keeping the current filters
     } catch (error) {
       console.error("Payment failed", error);
       alert("Payment failed. Please try again.");

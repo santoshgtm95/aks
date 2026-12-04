@@ -193,7 +193,13 @@ public class PurificationController : ControllerBase
             .Where(p => p.DeleteFlg == 0)
             .Where(p => warehouseId == null || p.ProcessingRecord.Product.WarehouseId == warehouseId)
             .OrderByDescending(p => p.Date)
+            .AsNoTracking()
             .ToListAsync();
+
+        // One query per table instead of two synchronous queries per record
+        var lockedIds = (await _context.RefinementProcesses.Select(r => r.PurifiedRecordId).ToListAsync())
+            .Concat(await _context.RefinementRecords.Where(rr => rr.DeleteFlg == 0).Select(rr => rr.PurifiedRecordId).ToListAsync())
+            .ToHashSet();
 
         var result = new List<PurifiedRecordDto>();
 
@@ -231,8 +237,7 @@ public class PurificationController : ControllerBase
                     Count = pw.Count,
                     WorkerFees = pw.WorkerFees
                 }).ToList(),
-                IsLocked = _context.RefinementProcesses.Any(r => r.PurifiedRecordId == p.Id && p.DeleteFlg == 0) ||
-                           _context.RefinementRecords.Any(rr => rr.PurifiedRecordId == p.Id && rr.DeleteFlg == 0)
+                IsLocked = lockedIds.Contains(p.Id)
             });
         }
 

@@ -231,7 +231,14 @@ public class RefinementController : ControllerBase
             .Where(r => r.DeleteFlg == 0)
             .Where(r => warehouseId == null || r.PurifiedRecord.ProcessingRecord.Product.WarehouseId == warehouseId)
             .OrderByDescending(r => r.Date)
+            .AsNoTracking()
             .ToListAsync();
+
+        // One query instead of a synchronous query per record
+        var lockedIds = (await _context.SingleDoubleDrawnRecords
+            .Where(rr => rr.DeleteFlg == 0)
+            .Select(rr => rr.RefinementRecordId)
+            .ToListAsync()).ToHashSet();
 
         var result = new List<RefinementRecordDto>();
 
@@ -265,7 +272,7 @@ public class RefinementController : ControllerBase
                 DryWeight = r.DryWeight,
                 IncreasedWeight = r.IncreasedWeight,
                 WorkerFees = r.WorkerFees,
-                IsLocked = _context.SingleDoubleDrawnRecords.Any(rr => rr.RefinementRecordId == r.Id && rr.DeleteFlg == 0)
+                IsLocked = lockedIds.Contains(r.Id)
             });
         }
 

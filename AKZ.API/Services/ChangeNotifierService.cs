@@ -15,6 +15,12 @@ public class ChangeNotifierService
     // We release ALL waiters at once by releasing many times.
     private readonly object _lock = new();
     private readonly List<TaskCompletionSource<long>> _waiters = new();
+    private readonly IHttpContextAccessor _http;
+
+    public ChangeNotifierService(IHttpContextAccessor http)
+    {
+        _http = http;
+    }
 
     /// <summary>
     /// Returns the current data version number (Unix milliseconds at startup, 
@@ -29,6 +35,7 @@ public class ChangeNotifierService
     public void NotifyChange()
     {
         var newVersion = Interlocked.Increment(ref _currentVersion);
+        TagResponse(newVersion);
 
         List<TaskCompletionSource<long>> toSignal;
         lock (_lock)
@@ -41,6 +48,25 @@ public class ChangeNotifierService
         {
             tcs.TrySetResult(newVersion);
         }
+    }
+
+    // Tells the client which versions its own request produced (X-Data-Versions: 101,102),
+    // so the tab that saved can skip the long-poll refresh it already did itself.
+    private void TagResponse(long version)
+    {
+        var ctx = _http.HttpContext;
+        if (ctx == null || ctx.Response.HasStarted) return;
+        if (ctx.Items["DataVersions"] is not List<long> versions)
+        {
+            versions = new List<long>();
+            ctx.Items["DataVersions"] = versions;
+            ctx.Response.OnStarting(() =>
+            {
+                ctx.Response.Headers["X-Data-Versions"] = string.Join(",", versions);
+                return Task.CompletedTask;
+            });
+        }
+        versions.Add(version);
     }
 
     /// <summary>

@@ -20,4 +20,5 @@ AKZ.API/obj/Debug/net9.0/refint/AKZ.API.dll
 .vs/AKZ/v17/.futdcache.v2
 .vs/AKZ/v17/.suo
 AKZ.API/Properties/PublishProfiles/site67763-WebDeploy.pubxml.user
-\
+AKZ.API/publish/
+AKZ.API/publish

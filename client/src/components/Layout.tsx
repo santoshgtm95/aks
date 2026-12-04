@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import { Link, Outlet, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { exchangeRatesAPI } from "../services/api";
@@ -335,7 +335,9 @@ const Layout: React.FC = () => {
       </aside>
 
       <main className="main-content">
-        <Outlet />
+        <Suspense fallback={<div className="spinner"></div>}>
+          <Outlet />
+        </Suspense>
         {(isActive("/dashboard") || isActive("/")) && (
           <div className="bottom-rates-widget">
             <div className="rates-container">

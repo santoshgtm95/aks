@@ -1,4 +1,4 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import {
   BrowserRouter as Router,
   Routes,
@@ -9,31 +9,58 @@ import { AuthProvider, useAuth } from "./context/AuthContext";
 import { NotificationProvider } from "./context/NotificationContext";
 import Layout from "./components/Layout";
 import Login from "./pages/Login/index";
-import Dashboard from "./pages/Dashboard/index";
-import Inventory from "./pages/Inventory/index";
-import WarehouseManagement from "./pages/WarehouseManagement/index";
-import Sales from "./pages/Sales/index";
-import Staff from "./pages/Staff/index";
-import WorkerPage from "./pages/Worker/index";
-import PermissionManagement from "./pages/PermissionManagement/index";
+// Page JS is lazy-loaded below, but all page CSS stays in the main bundle, in the original
+// import order: some pages rely on classes defined in other pages' CSS (e.g. category-* colours).
+import "./components/Modal.css";
+import "./pages/Dashboard/index.css";
+import "./pages/Inventory/index.css";
+import "./pages/WarehouseManagement/index.css";
+import "./pages/Sales/index.css";
+import "./pages/Staff/index.css";
+import "./pages/Worker/index.css";
+import "./pages/PermissionManagement/index.css";
+import "./pages/MessLabour/index.css";
+import "./pages/PurifierManagement/index.css"; // before Purification: Purification embeds PurifierManagement
+import "./pages/Purification/index.css";
+import "./pages/Refinement/index.css";
+import "./pages/RefinementWorkerManagement/index.css";
+import "./pages/WashGrading/index.css";
+import "./pages/WashGradingWorkerManagement/index.css";
+import "./pages/MessLabourWorkerManagement/index.css";
+import "./pages/SingleDoubleDrawnWorkerManagement/index.css";
+import "./pages/SingleDoubleDrawn/index.css";
+import "./pages/SemiExport/index.css";
+import "./pages/SemiExportPurchase/index.css";
+import "./pages/Sales6/index.css";
+import "./pages/ExchangeRates/index.css";
+import "./pages/CashFlow/index.css";
+import "./pages/AuditLogs/index.css";
+import "./pages/Report/index.css";
+const Dashboard = lazy(() => import("./pages/Dashboard/index"));
+const Inventory = lazy(() => import("./pages/Inventory/index"));
+const WarehouseManagement = lazy(() => import("./pages/WarehouseManagement/index"));
+const Sales = lazy(() => import("./pages/Sales/index"));
+const Staff = lazy(() => import("./pages/Staff/index"));
+const WorkerPage = lazy(() => import("./pages/Worker/index"));
+const PermissionManagement = lazy(() => import("./pages/PermissionManagement/index"));
 
-import MessLabour from "./pages/MessLabour/index";
-import Purification from "./pages/Purification/index";
-import PurifierManagement from "./pages/PurifierManagement/index";
-import Refinement from "./pages/Refinement/index";
-import RefinementWorkerManagement from "./pages/RefinementWorkerManagement/index";
-import WashGrading from "./pages/WashGrading/index";
-import WashGradingWorkerManagement from "./pages/WashGradingWorkerManagement/index";
-import MessLabourWorkerManagement from "./pages/MessLabourWorkerManagement/index";
-import SingleDoubleDrawnWorkerManagement from "./pages/SingleDoubleDrawnWorkerManagement/index";
-import SingleDoubleDrawn from "./pages/SingleDoubleDrawn/index";
-import SemiExport from "./pages/SemiExport/index";
-import SemiExportPurchase from "./pages/SemiExportPurchase/index";
-import Sales6 from "./pages/Sales6/index";
-import ExchangeRates from "./pages/ExchangeRates/index";
-import CashFlow from "./pages/CashFlow/index";
-import AuditLogs from "./pages/AuditLogs/index";
-import Report from "./pages/Report/index";
+const MessLabour = lazy(() => import("./pages/MessLabour/index"));
+const Purification = lazy(() => import("./pages/Purification/index"));
+const PurifierManagement = lazy(() => import("./pages/PurifierManagement/index"));
+const Refinement = lazy(() => import("./pages/Refinement/index"));
+const RefinementWorkerManagement = lazy(() => import("./pages/RefinementWorkerManagement/index"));
+const WashGrading = lazy(() => import("./pages/WashGrading/index"));
+const WashGradingWorkerManagement = lazy(() => import("./pages/WashGradingWorkerManagement/index"));
+const MessLabourWorkerManagement = lazy(() => import("./pages/MessLabourWorkerManagement/index"));
+const SingleDoubleDrawnWorkerManagement = lazy(() => import("./pages/SingleDoubleDrawnWorkerManagement/index"));
+const SingleDoubleDrawn = lazy(() => import("./pages/SingleDoubleDrawn/index"));
+const SemiExport = lazy(() => import("./pages/SemiExport/index"));
+const SemiExportPurchase = lazy(() => import("./pages/SemiExportPurchase/index"));
+const Sales6 = lazy(() => import("./pages/Sales6/index"));
+const ExchangeRates = lazy(() => import("./pages/ExchangeRates/index"));
+const CashFlow = lazy(() => import("./pages/CashFlow/index"));
+const AuditLogs = lazy(() => import("./pages/AuditLogs/index"));
+const Report = lazy(() => import("./pages/Report/index"));
 
 const ProtectedRoute: React.FC<{
   children: React.ReactNode;
@@ -66,6 +93,8 @@ const App: React.FC = () => {
     <AuthProvider>
       <NotificationProvider>
         <Router>
+          {/* Route-level code splitting: each page (and its CSS) loads on first visit */}
+          <Suspense fallback={<div className="spinner"></div>}>
           <Routes>
             <Route path="/login" element={<Login />} />
 
@@ -274,6 +303,7 @@ const App: React.FC = () => {
 
             <Route path="*" element={<Navigate to="/dashboard" />} />
           </Routes>
+          </Suspense>
         </Router>
       </NotificationProvider>
     </AuthProvider>

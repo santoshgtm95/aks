@@ -128,6 +128,21 @@ export interface DashboardStats {
   recentSales: Sale[];
   lowStockProducts: Product[];
   markerSortingStats: MarkerSortingStats[];
+  inventoryActiveProducts: number;
+  inventoryRemainingWeight: number;
+  inventoryOriginalWeight: number;
+  salesCount: number;
+  salesAmount: number;
+  exportCount: number;
+  exportWeightViss: number;
+  exportGrandTotalMMK: number;
+  exportProductAmountCNY: number;
+  exportWeightByLedger: { label: string; value: number }[];
+  recentExports: Export[];
+  semiPurchaseCount: number;
+  semiPurchaseWeight: number;
+  semiPurchaseWeightByColor: { label: string; value: number }[];
+  recentSemiPurchases: any[];
 }
 
 export interface CreateUserDto {

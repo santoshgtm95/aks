@@ -78,6 +78,8 @@ namespace AKZ.API.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CreateDate");
+
                     b.HasIndex("UserId");
 
                     b.ToTable("AuditLogs");

@@ -328,7 +328,15 @@ public class SingleDoubleDrawnController : ControllerBase
                         .ThenInclude(pw => pw.Purifier)
             .Include(r => r.Worker)
             .OrderByDescending(r => r.Date)
+            .AsNoTracking()
+            .AsSplitQuery() // two collection includes: a single query multiplies rows (cartesian explosion)
             .ToListAsync();
+
+        // One query instead of a synchronous query per record
+        var lockedIds = (await _context.SemiExportRecords
+            .Where(se => se.SingleDoubleDrawnRecordId != null && se.DeleteFlg == 0)
+            .Select(se => se.SingleDoubleDrawnRecordId!.Value)
+            .ToListAsync()).ToHashSet();
 
         var result = new List<SingleDoubleDrawnRecordDto>();
 
@@ -444,7 +452,7 @@ public class SingleDoubleDrawnController : ControllerBase
                 WashGradingWorkerFees = r.RefinementRecord?.PurifiedRecord?.ProcessingRecord?.WashGradingRecord?.WorkerFees ?? 0M,
                 WashGradingLostWeight = r.RefinementRecord?.PurifiedRecord?.ProcessingRecord?.WashGradingRecord?.LostWeight ?? 0M,
                 WashGradingRecordId = r.RefinementRecord?.PurifiedRecord?.ProcessingRecord?.WashGradingRecordId,
-                IsLocked = _context.SemiExportRecords.Any(se => se.SingleDoubleDrawnRecordId == r.Id && se.DeleteFlg == 0)
+                IsLocked = lockedIds.Contains(r.Id)
             });
         }
 

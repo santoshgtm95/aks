@@ -68,4 +68,28 @@ public class DashboardStatsDto
     public List<SaleDto> RecentSales { get; set; } = new();
     public List<ProductDto> LowStockProducts { get; set; } = new();
     public List<MarkerSortingStatsDto> MarkerSortingStats { get; set; } = new();
+
+    // Dashboard KPI totals, computed in SQL so the page doesn't download whole lists.
+    // Products/sales are scoped to the user's warehouse, like /api/products and /api/sales.
+    public int InventoryActiveProducts { get; set; }
+    public decimal InventoryRemainingWeight { get; set; }
+    public decimal InventoryOriginalWeight { get; set; }
+    public int SalesCount { get; set; }
+    public decimal SalesAmount { get; set; }
+    public int ExportCount { get; set; }
+    public decimal ExportWeightViss { get; set; }
+    public decimal ExportGrandTotalMMK { get; set; }
+    public decimal ExportProductAmountCNY { get; set; }
+    public List<DashboardBreakdownDto> ExportWeightByLedger { get; set; } = new();
+    public List<ExportDto> RecentExports { get; set; } = new();
+    public int SemiPurchaseCount { get; set; }
+    public decimal SemiPurchaseWeight { get; set; }
+    public List<DashboardBreakdownDto> SemiPurchaseWeightByColor { get; set; } = new();
+    public List<SemiExportPurchaseDto> RecentSemiPurchases { get; set; } = new();
+}
+
+public class DashboardBreakdownDto
+{
+    public string Label { get; set; } = string.Empty;
+    public decimal Value { get; set; }
 }
